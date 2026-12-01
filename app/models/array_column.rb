@@ -57,10 +57,16 @@ module ArrayColumn
   end
 
   class Time < Base
-    ELEMENT_DECODER = PG::TextDecoder::TimestampWithTimeZone
+    ELEMENT_DECODER = PG::TextDecoder::String
     ELEMENT_ENCODER = PG::TextEncoder::TimestampWithTimeZone
 
     def type = :time_array
+
+    def deserialize(value)
+      return value unless value.is_a?(String)
+
+      decoder.decode(value).map { |element| element && ::Time.new(element) } # rubocop:disable Rails/TimeZone
+    end
 
     private
 

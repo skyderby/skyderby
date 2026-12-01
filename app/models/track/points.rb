@@ -61,13 +61,26 @@ class Track::Points < ApplicationRecord
 
   def reload(...)
     @smoothed_points = nil
+    @columns = nil
     super
   end
 
   def point(index, origin: first_epoch, with_altitude: true)
+    time = value_at(:gps_time, index)
+    h_speed = value_at(:h_speed, index)
+    v_speed = value_at(:v_speed, index)
+    abs_altitude = value_at(:abs_altitude, index)
+    elevation = value_at(:elevation, index)
+
     Point.new(
-      **timing_at(index, origin), **position_at(index, with_altitude), **speeds_at(index),
-      **ACCURACY_COLUMNS.index_with { |column| public_send(column)&.[](index) }
+      gps_time: time.getutc, fl_time: (time.to_r - origin).to_f,
+      latitude: value_at(:latitude, index), longitude: value_at(:longitude, index),
+      distance: value_at(:distance, index), abs_altitude:, elevation:,
+      altitude: (altitude_from(abs_altitude, elevation) if with_altitude),
+      h_speed:, v_speed:, full_speed: Math.hypot(h_speed, v_speed), glide_ratio: Point.glide_ratio(h_speed, v_speed),
+      horizontal_accuracy: value_at(:horizontal_accuracy, index),
+      vertical_accuracy: value_at(:vertical_accuracy, index),
+      speed_accuracy: value_at(:speed_accuracy, index)
     )
   end
 
@@ -97,38 +110,13 @@ class Track::Points < ApplicationRecord
     freq_1hz ? selected.uniq { |index| times[index].floor } : selected
   end
 
-  def timing_at(index, origin)
-    {
-      gps_time: gps_time[index].getutc,
-      fl_time: (gps_time[index].to_r - origin).to_f
-    }
-  end
+  def columns = @columns ||= COLUMNS.index_with { |column| public_send(column) }
 
-  def position_at(index, with_altitude)
-    {
-      latitude: latitude[index],
-      longitude: longitude[index],
-      distance: distance[index],
-      abs_altitude: abs_altitude&.[](index),
-      elevation: elevation&.[](index),
-      altitude: (altitude_at(index) if with_altitude)
-    }
-  end
+  def value_at(column, index) = columns[column]&.[](index)
 
-  def speeds_at(index)
-    horizontal = h_speed[index]
-    vertical = v_speed[index]
-    {
-      h_speed: horizontal,
-      v_speed: vertical,
-      full_speed: Math.hypot(horizontal, vertical),
-      glide_ratio: Point.glide_ratio(horizontal, vertical)
-    }
-  end
+  def altitude_from(abs_altitude, elevation)
+    return elevation unless track.abs_altitude?
 
-  def altitude_at(index)
-    return elevation&.[](index) unless track.abs_altitude?
-
-    abs_altitude&.[](index)&.-(track.msl_offset.to_f)
+    abs_altitude&.-(track.msl_offset.to_f)
   end
 end
