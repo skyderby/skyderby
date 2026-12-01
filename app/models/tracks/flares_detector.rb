@@ -45,8 +45,10 @@ module Tracks
       new(points, check_plausibility:).call
     end
 
+    MAX_VERTICAL_ACCURACY = 50
+
     def initialize(points, check_plausibility: true)
-      @points = points
+      @points = points.reject { |point| point[:vertical_accuracy].to_f > MAX_VERTICAL_ACCURACY }
       @check_plausibility = check_plausibility
     end
 

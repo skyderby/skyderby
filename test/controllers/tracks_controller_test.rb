@@ -109,6 +109,9 @@ class TracksControllerTest < ActionDispatch::IntegrationTest
     sign_in @user
     get edit_track_path(@track)
     assert_response :success
+    assert_select '[data-tracks--range-editor-start-epoch-value]' do |elements|
+      assert_match(/\A\d+(\.\d+)?\z/, elements.first['data-tracks--range-editor-start-epoch-value'])
+    end
   end
 
   test 'owner of track #show private track owned by user' do

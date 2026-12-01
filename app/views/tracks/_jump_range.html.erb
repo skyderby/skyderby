@@ -1,7 +1,7 @@
 <div class="range-editor"
      data-controller="tracks--range-editor"
      data-tracks--range-editor-altitude-url-value="<%= track_altitude_data_path(track) %>"
-     data-tracks--range-editor-start-epoch-value="<%= track.first_point_epoch %>"
+     data-tracks--range-editor-start-epoch-value="<%= track.first_point_epoch.to_f %>"
      data-tracks--range-editor-duration-value="<%= track.duration %>"
      data-tracks--range-editor-exit-value="<%= track.ff_start %>"
      data-tracks--range-editor-deploy-value="<%= track.ff_end %>"

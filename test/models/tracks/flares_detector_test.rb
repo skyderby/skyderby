@@ -33,6 +33,13 @@ class Tracks::FlaresDetectorTest < ActiveSupport::TestCase
     assert_equal 1, Tracks::FlaresDetector.call(points, check_plausibility: false).size
   end
 
+  test 'ignores altitude jumps from points before the GPS fix settles' do
+    points = climb(entry_speed: 30, gain: 0)
+    points[3] = points[3].merge(altitude: points[3][:altitude] + 160, v_speed: -800 / 3.6, vertical_accuracy: 380.0)
+
+    assert_empty Tracks::FlaresDetector.call(points)
+  end
+
   test 'handles empty points' do
     flares = Tracks::FlaresDetector.call([])
 
