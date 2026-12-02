@@ -5,6 +5,7 @@ module Tracks
       MAX_ENERGY_CONVERSION = 0.4
       LEAD_SECONDS = 8
       GRAVITY = 9.81
+      MAX_ACCELERATION = 3 * GRAVITY
 
       attr_reader :points
 
@@ -21,7 +22,7 @@ module Tracks
       end
 
       def entry_speed
-        @entry_speed ||= lead.map { |point| Math.hypot(point[:h_speed], point[:v_speed]) }.max.to_f
+        @entry_speed ||= reachable_lead_speeds.max.to_f
       end
 
       def altitude_gain = gains.max
@@ -39,6 +40,16 @@ module Tracks
       def speeds_known? = lead.any? && lead.all? { |point| point[:h_speed] && point[:v_speed] }
 
       def energy_height = entry_speed**2 / (2 * GRAVITY)
+
+      def reachable_lead_speeds
+        lead.each_with_object([]) do |point, kept|
+          speed = Math.hypot(point[:h_speed], point[:v_speed])
+          time, last_speed = kept.last
+          kept << [point[:gps_time], speed] if time.nil? || reachable?(speed - last_speed, point[:gps_time] - time)
+        end.map(&:last)
+      end
+
+      def reachable?(speed_change, seconds) = speed_change.abs <= MAX_ACCELERATION * seconds
     end
 
     def self.call(points, check_plausibility: true)

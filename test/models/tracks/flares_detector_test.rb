@@ -40,6 +40,13 @@ class Tracks::FlaresDetectorTest < ActiveSupport::TestCase
     assert_empty Tracks::FlaresDetector.call(points)
   end
 
+  test 'drops a climb explained only by a speed spike before it' do
+    points = climb(entry_speed: 100, gain: 30)
+    points[7] = points[7].merge(h_speed: 300.0)
+
+    assert_empty Tracks::FlaresDetector.call(points)
+  end
+
   test 'handles empty points' do
     flares = Tracks::FlaresDetector.call([])
 
