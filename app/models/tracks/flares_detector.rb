@@ -18,7 +18,9 @@ module Tracks
       def plausible?
         return true unless speeds_known?
 
-        entry_speed >= MIN_ENTRY_SPEED && altitude_gain <= MAX_ENERGY_CONVERSION * energy_height
+        entry_speed >= MIN_ENTRY_SPEED &&
+          altitude_gain <= MAX_ENERGY_CONVERSION * energy_height &&
+          altitude_gain <= lost_speed_height
       end
 
       def entry_speed
@@ -37,13 +39,17 @@ module Tracks
 
       attr_reader :gains, :lead
 
-      def speeds_known? = lead.any? && lead.all? { |point| point[:h_speed] && point[:v_speed] }
+      def speeds_known? = lead.any? && (lead + points).all? { |point| point[:h_speed] && point[:v_speed] }
 
       def energy_height = entry_speed**2 / (2 * GRAVITY)
 
+      def lost_speed_height = (full_speed(points.first)**2 - full_speed(higher_point)**2) / (2 * GRAVITY)
+
+      def full_speed(point) = Math.hypot(point[:h_speed], point[:v_speed])
+
       def reachable_lead_speeds
         lead.each_with_object([]) do |point, kept|
-          speed = Math.hypot(point[:h_speed], point[:v_speed])
+          speed = full_speed(point)
           time, last_speed = kept.last
           kept << [point[:gps_time], speed] if time.nil? || reachable?(speed - last_speed, point[:gps_time] - time)
         end.map(&:last)

@@ -8,7 +8,7 @@ class Tracks::FlaresDetectorTest < ActiveSupport::TestCase
 
     flares = Tracks::FlaresDetector.call(points)
 
-    assert_equal 3, flares.count
+    assert_equal 2, flares.count
     assert_in_delta 7, flares.first.altitude_gain, 1
     assert_in_delta 4, flares.first.gain_duration, 0.5
   end
@@ -47,6 +47,12 @@ class Tracks::FlaresDetectorTest < ActiveSupport::TestCase
     assert_empty Tracks::FlaresDetector.call(points)
   end
 
+  test 'drops a climb that keeps its speed like a climbing aircraft' do
+    points = climb(entry_speed: 280, gain: 60).map { |point| point.merge(h_speed: Track::Points.from_kmh(280)) }
+
+    assert_empty Tracks::FlaresDetector.call(points)
+  end
+
   test 'handles empty points' do
     flares = Tracks::FlaresDetector.call([])
 
@@ -62,8 +68,8 @@ class Tracks::FlaresDetectorTest < ActiveSupport::TestCase
       { gps_time: start + second, altitude: 1000.0 - (second * 10), h_speed: entry_speed.to_f, v_speed: 5 / 3.6 }
     end
     rise = (1..5).map do |second|
-      { gps_time: start + 8 + second, altitude: 920.0 + (gain * second / 5.0), h_speed: entry_speed / 2.0,
-        v_speed: -5 / 3.6 }
+      { gps_time: start + 8 + second, altitude: 920.0 + (gain * second / 5.0),
+        h_speed: entry_speed * (1 - (second / 10.0)), v_speed: -5 / 3.6 }
     end
     lead + rise
   end
