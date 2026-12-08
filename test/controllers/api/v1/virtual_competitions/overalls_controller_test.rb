@@ -48,6 +48,31 @@ class Api::V1::VirtualCompetitions::OverallsControllerTest < ActionDispatch::Int
     assert_empty body['podium']
   end
 
+  test 'split competition returns category sections and an open view' do
+    @competition.update!(members_only: true)
+    newbies = @competition.categories.create!(name: 'Newbies')
+    @competition.participants.create!(profile: profiles(:john))
+    @competition.participants.create!(profile: profiles(:travis), category: newbies)
+    @competition.update!(split_by_categories: true)
+    score(profiles(:john), 3000)
+    score(profiles(:travis), 2500)
+
+    get api_v1_virtual_competition_overall_url(@competition)
+
+    body = response.parsed_body
+    assert_nil body['filters']['view']
+    assert_equal [nil, 'open'], body['filters']['views'].pluck('value')
+    assert_equal ['Newbies', 'Not specified'], body['sections'].pluck('title')
+    assert_equal([[1], [1]], body['sections'].map { |section| section['scores'].pluck('rank') })
+    assert_empty body['podium']
+
+    get api_v1_virtual_competition_overall_url(@competition, view: 'open')
+
+    body = response.parsed_body
+    assert_nil body['sections']
+    assert_equal [1, 2], body['scores'].pluck('rank')
+  end
+
   test 'returns highlighted score separately when it is not on the current page' do
     26.times { |index| score(Profile.create!(name: "Pilot #{index}"), 3000 - index) }
     last = Profile.find_by(name: 'Pilot 25')

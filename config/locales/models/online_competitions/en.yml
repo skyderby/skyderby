@@ -3,13 +3,18 @@ en:
     models:
       virtual_competition: Online competition
     attributes:
+      virtual_competition/category:
+        name: "Name"
       virtual_competition/participant:
         admin: "Role"
+        category: "Category"
       virtual_competition/discipline:
         discipline: "Discipline"
         parameter: "Parameter"
       virtual_competition:
         disciplines: "Disciplines"
+        members_only: "Participants"
+        split_by_categories: "Split into categories"
         visibility: "Visibility"
         name: Name
         location: Location
@@ -22,3 +27,5 @@ en:
           attributes:
             disciplines:
               single: "needs at least two disciplines, or none to use the main one"
+            visibility:
+              requires_members_only: "can be unlisted or private only when participation is limited to invited pilots"

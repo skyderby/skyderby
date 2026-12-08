@@ -87,6 +87,7 @@ feather_challenge:
   discipline: distance_in_altitude
   discipline_parameter: 200
   visibility: private_competition
+  members_only: true
   period_from: 2015-01-01
   period_to: 2030-01-01
 

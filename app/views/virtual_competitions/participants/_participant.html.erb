@@ -36,6 +36,13 @@
                  {},
                  class: 'form-input', 'aria-label': VirtualCompetition::Participant.human_attribute_name(:admin),
                  data: { action: 'change->auto-submit#submit' } %>
+    <% if competition.categorized? %>
+      <%= f.collection_select :category_id, competition.categories, :id, :name,
+                              { include_blank: (t('virtual_competitions.show.categories.none') if participant.category_id.nil?) },
+                              class: class_names('form-input', 'roster__uncategorized' => participant.category_id.nil?),
+                              'aria-label': VirtualCompetition::Participant.human_attribute_name(:category),
+                              data: { action: 'change->auto-submit#submit' } %>
+    <% end %>
   <% end %>
 
   <%= button_to virtual_competition_participant_path(competition, participant),

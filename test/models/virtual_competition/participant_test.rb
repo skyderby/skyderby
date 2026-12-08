@@ -27,4 +27,34 @@ class VirtualCompetition::ParticipantTest < ActiveSupport::TestCase
 
     assert_not @competition.results.exists?(track:)
   end
+
+  test 'new participants need a category once the competition is split into categories' do
+    @competition.update!(split_by_categories: true)
+    participant = @competition.participants.new(profile: profiles(:admin))
+
+    assert_not participant.valid?
+
+    participant.category = @competition.categories.create!(name: 'Advanced')
+
+    assert_predicate participant, :valid?
+  end
+
+  test 'participant added before the split keeps working without a category' do
+    @competition.update!(split_by_categories: true)
+    category = @competition.categories.create!(name: 'Advanced')
+
+    assert @participant.update(admin: true)
+    @participant.update!(tracks_scanned_at: Time.current)
+
+    @participant.update!(category:)
+
+    assert_not @participant.update(category: nil)
+  end
+
+  test 'category must belong to the same competition' do
+    other = virtual_competitions(:flare).categories.create!(name: 'Elsewhere')
+    @participant.category = other
+
+    assert_not @participant.valid?
+  end
 end

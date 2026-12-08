@@ -606,6 +606,7 @@ Skyderby::Application.routes.draw do
       resources :year, only: :show, param: :year
       resources :periods, only: :show
       resources :participants, except: %i[show edit]
+      resources :categories, only: %i[create update destroy]
     end
   end
   resources :virtual_comp_results

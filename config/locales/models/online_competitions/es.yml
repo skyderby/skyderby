@@ -1,13 +1,18 @@
 es:
   activerecord:
     attributes:
+      virtual_competition/category:
+        name: "Nombre"
       virtual_competition/participant:
         admin: "Rol"
+        category: "Categoría"
       virtual_competition/discipline:
         discipline: "Disciplina"
         parameter: "Parámetro"
       virtual_competition:
         disciplines: "Disciplinas"
+        members_only: "Participantes"
+        split_by_categories: "Dividir en categorías"
     errors:
       models:
         virtual_competition/participant:
@@ -16,3 +21,5 @@ es:
           attributes:
             disciplines:
               single: "se necesitan al menos dos disciplinas, o ninguna para usar la principal"
+            visibility:
+              requires_members_only: "solo puede ser no listada o privada si la participación está limitada a pilotos invitados"

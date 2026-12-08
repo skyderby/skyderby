@@ -43,7 +43,7 @@ json.competition do
 
   json.filters do
     json.partial! 'api/v1/virtual_competitions/filter_options',
-                  jump_kinds: competition.jump_kind_options, genders: competition.gender_options
+                  competition:, jump_kinds: competition.jump_kind_options, genders: competition.gender_options
   end
 
   json.tabs do

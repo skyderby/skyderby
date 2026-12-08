@@ -3,13 +3,18 @@ ru:
     models:
       virtual_competition: Онлайн соревнование
     attributes:
+      virtual_competition/category:
+        name: "Название"
       virtual_competition/participant:
         admin: "Роль"
+        category: "Категория"
       virtual_competition/discipline:
         discipline: "Дисциплина"
         parameter: "Параметр"
       virtual_competition:
         disciplines: "Дисциплины"
+        members_only: "Участники"
+        split_by_categories: "Делить на категории"
         visibility: "Видимость"
         name: Название
         location: Локация
@@ -22,3 +27,5 @@ ru:
           attributes:
             disciplines:
               single: "нужно минимум две дисциплины или ни одной, чтобы использовать основную"
+            visibility:
+              requires_members_only: "может быть «по ссылке» или приватной, только если участие ограничено приглашёнными пилотами"

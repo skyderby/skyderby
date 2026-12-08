@@ -89,8 +89,22 @@
     </div>
 
     <div class="grid">
-      <%= f.label :visibility, class: 'form-label col-3' %>
+      <%= f.label :members_only, class: 'form-label col-3' %>
       <div class="col-9">
+        <div class="tab-bar">
+          <% [false, true].each do |members_only| %>
+            <label class="tab-bar-item">
+              <%= f.radio_button 'members_only', members_only, checked: @competition.members_only? == members_only, class: 'tab-bar-radio' %>
+              <span><%= t("virtual_competitions.form.participation.#{members_only ? 'members_only' : 'open'}") %></span>
+            </label>
+          <% end %>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <%= f.label :visibility, class: 'form-label col-3' %>
+      <div class="col-9 stack stack--xs">
         <div class="tab-bar">
           <% VirtualCompetition.visibilities.each_key do |visibility| %>
             <label class="tab-bar-item">
@@ -99,6 +113,21 @@
             </label>
           <% end %>
         </div>
+        <p class="form-hint"><%= t('virtual_competitions.form.visibility_hint') %></p>
+        <% if @competition.errors[:visibility].any? %>
+          <p class="form-error"><%= @competition.errors.full_messages_for(:visibility).to_sentence %></p>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="col-3"></div>
+      <div class="col-9 stack stack--xs">
+        <label class="form-checkbox">
+          <%= f.check_box :split_by_categories %>
+          <%= VirtualCompetition.human_attribute_name(:split_by_categories) %>
+        </label>
+        <p class="form-hint"><%= t('virtual_competitions.form.split_by_categories_hint') %></p>
       </div>
     </div>
 

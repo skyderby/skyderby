@@ -5,20 +5,48 @@ class VirtualCompetition < ApplicationRecord
     included do
       has_many :participants, dependent: :delete_all
       has_many :participant_profiles, through: :participants, source: :profile
+      has_many :categories, -> { ordered }, inverse_of: :virtual_competition, dependent: :delete_all
+
+      validates :visibility, inclusion: { in: %w[public_competition], message: :requires_members_only },
+                             unless: :members_only?
 
       scope :listed, -> { public_competition }
-      scope :open_to_profile, lambda { |profile_id|
-        listed.or(where(id: Participant.where(profile_id:).select(:virtual_competition_id)))
+      scope :with_participant, ->(profile_id) {
+        where(id: Participant.where(profile_id:).select(:virtual_competition_id))
       }
+      scope :open_to_profile, ->(profile_id) { where(members_only: false).or(with_participant(profile_id)) }
       scope :listable, lambda { |user|
         next all if user&.admin?
         next listed unless user&.registered?
 
-        open_to_profile(user.profile&.id)
+        listed.or(with_participant(user.profile&.id))
       }
     end
 
-    def members_only? = !public_competition?
+    UNCATEGORIZED = 'none'.freeze
+    OPEN_VIEW = 'open'.freeze
+
+    def categorized? = members_only? && split_by_categories?
+
+    def view_options = categorized? ? [nil, OPEN_VIEW] : []
+
+    def view_name(option)
+      I18n.t(option ? 'virtual_competitions.show.views.open' : 'virtual_competitions.show.views.categories')
+    end
+
+    def category_keys
+      return [] unless categorized?
+
+      keys = categories.map { it.id.to_s }
+      keys << UNCATEGORIZED if participants.exists?(category_id: nil)
+      keys
+    end
+
+    def category_name(key)
+      return I18n.t('virtual_competitions.show.categories.none') if key == UNCATEGORIZED
+
+      categories.find { it.id.to_s == key }&.name
+    end
 
     def participants_roster = ParticipantsRoster.new(self)
 

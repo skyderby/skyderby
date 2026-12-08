@@ -3,8 +3,7 @@
 <%
   current_profile_id = current_user.profile.id if current_user.registered?
   focused_profile_id = ranking.highlight_profile_id || current_profile_id
-  focused_score = ranking.score_for(focused_profile_id)
-  focused_on_page = focused_score && ranking.scores.any? { |s| s.profile_id == focused_profile_id }
+  list_data = ranking.highlight_profile_id ? { controller: 'highlight-scroll' } : {}
 %>
 
 <div class="vc-scoreboard">
@@ -15,26 +14,43 @@
   <% end %>
 
   <% row_partial = ranking.competition.multi_discipline? ? 'multi_discipline_score_row' : 'score_row' %>
-  <% list_data = ranking.highlight_profile_id ? { controller: 'highlight-scroll' } : {} %>
-  <div class="vc-scoreboard__list" <%= tag.attributes(data: list_data) %>>
-    <% if ranking.competition.multi_discipline? && ranking.scores.any? %>
-      <%= render 'multi_discipline_header', competition: ranking.competition %>
-    <% end %>
-    <% ranking.scores.each do |score| %>
-      <%= render row_partial, score: score, ranking: ranking, current_user_row: focused_profile_id && score.profile_id == focused_profile_id %>
-    <% end %>
-
-    <% if focused_score && !focused_on_page %>
-      <div class="vc-scoreboard__separator">
-        <span class="vc-scoreboard__ellipsis"></span>
-      </div>
-      <%= render row_partial, score: focused_score, ranking: ranking, current_user_row: true %>
-    <% end %>
-  </div>
-
-  <div class="vc-scoreboard__pagination">
-    <div class="pagination">
-      <%= paginate ranking.scores %>
+  <% if ranking.by_categories? %>
+    <div class="vc-scoreboard__list" <%= tag.attributes(data: list_data) %>>
+      <% if ranking.competition.multi_discipline? && ranking.sections.any? %>
+        <%= render 'multi_discipline_header', competition: ranking.competition %>
+      <% end %>
+      <% ranking.sections.each do |section| %>
+        <h3 class="vc-scoreboard__section"><%= section.title %></h3>
+        <% section.scores.each do |score| %>
+          <% locals = { score:, ranking:, current_user_row: focused_profile_id && score.profile_id == focused_profile_id } %>
+          <% locals[:leader] = section.leader if ranking.competition.multi_discipline? %>
+          <%= render row_partial, **locals %>
+        <% end %>
+      <% end %>
     </div>
-  </div>
+  <% else %>
+    <% focused_score = ranking.score_for(focused_profile_id) %>
+    <% focused_on_page = focused_score && ranking.scores.any? { |s| s.profile_id == focused_profile_id } %>
+    <div class="vc-scoreboard__list" <%= tag.attributes(data: list_data) %>>
+      <% if ranking.competition.multi_discipline? && ranking.scores.any? %>
+        <%= render 'multi_discipline_header', competition: ranking.competition %>
+      <% end %>
+      <% ranking.scores.each do |score| %>
+        <%= render row_partial, score: score, ranking: ranking, current_user_row: focused_profile_id && score.profile_id == focused_profile_id %>
+      <% end %>
+
+      <% if focused_score && !focused_on_page %>
+        <div class="vc-scoreboard__separator">
+          <span class="vc-scoreboard__ellipsis"></span>
+        </div>
+        <%= render row_partial, score: focused_score, ranking: ranking, current_user_row: true %>
+      <% end %>
+    </div>
+
+    <div class="vc-scoreboard__pagination">
+      <div class="pagination">
+        <%= paginate ranking.scores %>
+      </div>
+    </div>
+  <% end %>
 </div>

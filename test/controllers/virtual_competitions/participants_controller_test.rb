@@ -74,4 +74,17 @@ class VirtualCompetitions::ParticipantsControllerTest < ActionDispatch::Integrat
 
     assert_response :forbidden
   end
+
+  test 'assigns a category to a participant' do
+    @competition.update!(split_by_categories: true)
+    category = @competition.categories.create!(name: 'Advanced')
+    participant = virtual_competition_participants(:regular_user_in_feather_challenge)
+
+    patch virtual_competition_participant_path(@competition, participant),
+          params: { participant: { admin: 'false', category_id: category.id } }, as: :turbo_stream
+
+    assert_response :success
+    assert_equal category, participant.reload.category
+    assert_select 'turbo-stream[target=participants] select[name="participant[category_id]"]', 2
+  end
 end

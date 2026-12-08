@@ -168,6 +168,37 @@ class VirtualCompetition::RankingTest < ActiveSupport::TestCase
     end
   end
 
+  test 'split competition ranks each category separately by default' do
+    advanced, newbies = split_into_categories
+
+    ranking = overall
+
+    assert_predicate ranking, :by_categories?
+    assert_empty ranking.podium
+    assert_equal [advanced.id.to_s, newbies.id.to_s, 'none'], ranking.sections.map(&:key)
+    assert_equal ['Advanced', 'Newbies', 'Not specified'], ranking.sections.map(&:title)
+    assert_equal([[100], [80], [90, 70]], ranking.sections.map { it.scores.map(&:result) })
+    assert_equal([[1], [1], [1, 2]], ranking.sections.map { it.scores.map(&:rank) })
+  end
+
+  test 'open view of a split competition ranks everyone together' do
+    split_into_categories
+
+    ranking = overall(view: 'open')
+
+    assert_not ranking.by_categories?
+    assert_empty ranking.sections
+    assert_equal [100, 90, 80, 70], ranking.all_scores.map(&:result)
+  end
+
+  test 'no category sections when the competition is not split' do
+    split_into_categories
+    @competition.update!(split_by_categories: false)
+
+    assert_not overall.by_categories?
+    assert_empty overall.view_options
+  end
+
   private
 
   def with_per_page(size)
@@ -180,8 +211,8 @@ class VirtualCompetition::RankingTest < ActiveSupport::TestCase
     VirtualCompetition::Ranking.const_set(:PER_PAGE, original)
   end
 
-  def overall(jump_kind: nil, gender: nil)
-    @competition.ranking(jump_kind:, gender:)
+  def overall(jump_kind: nil, gender: nil, view: nil)
+    @competition.ranking(jump_kind:, gender:, view:)
   end
 
   def add_result(competition, profile, result, recorded_at)
@@ -190,6 +221,19 @@ class VirtualCompetition::RankingTest < ActiveSupport::TestCase
       ground_level: 0
     )
     competition.results.create!(track:, result:)
+  end
+
+  def split_into_categories
+    @competition.update!(members_only: true, split_by_categories: true)
+    advanced = @competition.categories.create!(name: 'Advanced')
+    newbies = @competition.categories.create!(name: 'Newbies')
+    @competition.participants.insert_all!([
+                                            { profile_id: profiles(:john).id, category_id: advanced.id },
+                                            { profile_id: profiles(:travis).id, category_id: newbies.id },
+                                            { profile_id: profiles(:maynard).id, category_id: nil },
+                                            { profile_id: profiles(:hinton).id, category_id: nil }
+                                          ])
+    [advanced, newbies]
   end
 
   def add_score(profile, kind, result)

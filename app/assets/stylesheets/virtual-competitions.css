@@ -1006,4 +1006,20 @@
     color: var(--gray-90);
     font-variant-numeric: tabular-nums;
   }
+
+  .vc-scoreboard__section {
+    margin: 0;
+    padding: 20px 16px 8px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--gray-60);
+    border-bottom: 1px solid var(--gray-30);
+
+    &:first-child,
+    .vc-md-header + & {
+      padding-top: 8px;
+    }
+  }
 }

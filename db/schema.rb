@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_27_110000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_03_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "unaccent"
@@ -1115,6 +1115,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_110000) do
     t.index ["virtual_competition_id"], name: "index_custom_intervals_on_virtual_competition_id"
   end
 
+  create_table "virtual_competition_categories", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "name", null: false
+    t.integer "position", default: 0, null: false
+    t.datetime "updated_at", null: false
+    t.integer "virtual_competition_id", null: false
+    t.index ["virtual_competition_id", "name"], name: "idx_on_virtual_competition_id_name_858909f974", unique: true
+  end
+
   create_table "virtual_competition_disciplines", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.integer "discipline", null: false
@@ -1145,11 +1154,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_110000) do
 
   create_table "virtual_competition_participants", force: :cascade do |t|
     t.boolean "admin", default: false, null: false
+    t.bigint "category_id"
     t.datetime "created_at", null: false
     t.integer "profile_id", null: false
     t.datetime "tracks_scanned_at"
     t.datetime "updated_at", null: false
     t.integer "virtual_competition_id", null: false
+    t.index ["category_id"], name: "index_virtual_competition_participants_on_category_id"
     t.index ["profile_id"], name: "index_virtual_competition_participants_on_profile_id"
     t.index ["virtual_competition_id", "profile_id"], name: "index_vc_participants_on_competition_and_profile", unique: true
   end
@@ -1197,6 +1208,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_110000) do
     t.integer "group_id"
     t.integer "interval_type", default: 0, null: false
     t.integer "jumps_kind"
+    t.boolean "members_only", default: false, null: false
     t.string "name", limit: 510
     t.date "period_from"
     t.date "period_to"
@@ -1204,6 +1216,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_110000) do
     t.integer "range_from", default: 0
     t.integer "range_to", default: 0
     t.string "results_sort_order", default: "descending", null: false
+    t.boolean "split_by_categories", default: false, null: false
     t.integer "suits_kind"
     t.timestamptz "updated_at"
     t.integer "visibility", default: 0, null: false
@@ -1292,10 +1305,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_110000) do
   add_foreign_key "tracks", "profiles"
   add_foreign_key "user_identities", "users", on_delete: :cascade
   add_foreign_key "user_settings", "users"
+  add_foreign_key "virtual_competition_categories", "virtual_competitions", on_delete: :cascade
   add_foreign_key "virtual_competition_disciplines", "virtual_competitions"
   add_foreign_key "virtual_competition_favorites", "users", on_delete: :cascade
   add_foreign_key "virtual_competition_favorites", "virtual_competitions", on_delete: :cascade
   add_foreign_key "virtual_competition_participants", "profiles"
+  add_foreign_key "virtual_competition_participants", "virtual_competition_categories", column: "category_id", on_delete: :nullify
   add_foreign_key "virtual_competition_participants", "virtual_competitions"
   add_foreign_key "virtual_competition_results", "virtual_competition_disciplines", column: "discipline_id"
   add_foreign_key "virtual_competition_top_entries", "profiles", on_delete: :cascade

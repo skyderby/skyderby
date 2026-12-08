@@ -8,6 +8,11 @@ es:
       multi_discipline_hint: "Los puntos son relativos al mejor resultado propio de este piloto en cada disciplina. El salto resaltado cuenta en el ranking, donde los puntos son relativos a los saltos válidos de los demás pilotos."
     form:
       disciplines_hint: "Déjalo vacío para un ranking de una sola disciplina. Añade dos o más para puntuar cada salto en todas a la vez."
+      participation:
+        open: "Todos"
+        members_only: "Solo pilotos invitados"
+      visibility_hint: "No listada y privada solo están disponibles para rankings con pilotos invitados."
+      split_by_categories_hint: "Cada participante debe tener una categoría. Los pilotos sin categoría se muestran como «Sin especificar»."
     units:
       points: "pts"
     visibilities:
@@ -15,6 +20,13 @@ es:
       unlisted_competition: "No listada"
       private_competition: "Privada"
     participants:
+      categories:
+        title: "Categorías"
+        remove: "Eliminar categoría"
+        remove_confirmation: "¿Eliminar la categoría %{name}? Sus pilotos pasarán a «Sin especificar»."
+        empty: "Añade categorías para dividir el ranking."
+        placeholder: "Nombre de la categoría"
+        add: "Añadir categoría"
       participants:
         title: "Participantes"
         hint: "Solo se puntúan los tracks de los participantes. Los administradores pueden invitar pilotos y cambiar roles."
@@ -103,6 +115,11 @@ es:
       genders:
         open: Abierta
         female: Femenina
+      categories:
+        none: "Sin especificar"
+      views:
+        categories: "Por categorías"
+        open: "Clasificación general"
     scoreboard:
       total: "Total"
       best: mejor

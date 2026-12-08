@@ -1,0 +1,38 @@
+<%# locals: (competition:) %>
+
+<div class="roster__categories">
+  <h3 class="roster__subtitle"><%= t('.title') %></h3>
+
+  <% if competition.categories.any? %>
+    <ul class="roster__category-list">
+      <% competition.categories.each do |category| %>
+        <li id="<%= dom_id(category) %>" class="roster__category">
+          <%= form_with model: category, scope: :category, url: virtual_competition_category_path(competition, category),
+                        class: 'roster__category-form', data: { controller: 'auto-submit', delay: 0 } do |f| %>
+            <%= f.text_field :name, class: 'form-input', required: true,
+                                    'aria-label': VirtualCompetition::Category.human_attribute_name(:name),
+                                    data: { action: 'change->auto-submit#submit' } %>
+          <% end %>
+
+          <%= button_to virtual_competition_category_path(competition, category),
+                        method: :delete,
+                        class: 'button button--ghost roster__remove',
+                        title: t('.remove'),
+                        form: { data: { turbo_confirm: t('.remove_confirmation', name: category.name) } } do %>
+            <%= icon_tag 'xmark' %>
+            <span class="for-screen-reader"><%= t('.remove') %></span>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p class="roster__empty"><%= t('.empty') %></p>
+  <% end %>
+
+  <%= form_with model: VirtualCompetition::Category.new, scope: :category,
+                url: virtual_competition_categories_path(competition), class: 'roster__category-form' do |f| %>
+    <%= f.text_field :name, class: 'form-input', required: true, placeholder: t('.placeholder'),
+                            'aria-label': VirtualCompetition::Category.human_attribute_name(:name) %>
+    <%= f.submit t('.add'), class: 'button' %>
+  <% end %>
+</div>

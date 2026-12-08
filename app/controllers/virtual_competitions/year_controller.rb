@@ -6,7 +6,8 @@ module VirtualCompetitions
       return redirect_to virtual_competition_path(@competition) unless @competition.annual?
 
       @ranking = @competition.ranking(
-        year: params[:year].to_i, page: params[:page], jump_kind: params[:jump_kind], gender: params[:gender]
+        year: params[:year].to_i, page: params[:page], jump_kind: params[:jump_kind], gender: params[:gender],
+        view: params[:view]
       )
       @ranking.highlight_profile_id = params[:highlight]
     end

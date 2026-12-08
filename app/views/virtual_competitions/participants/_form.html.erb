@@ -15,6 +15,14 @@
                                       class: 'col-9', placeholder: t('virtual_competitions.participants.form.search') %>
     </div>
 
+    <% competition = participant.virtual_competition %>
+    <% if competition.categorized? %>
+      <div class="grid">
+        <%= f.label :category_id, VirtualCompetition::Participant.human_attribute_name(:category), class: 'form-label col-3' %>
+        <%= f.collection_select :category_id, competition.categories, :id, :name, {}, class: 'form-input col-9', required: true %>
+      </div>
+    <% end %>
+
     <div class="grid">
       <div class="col-3"></div>
       <label class="form-checkbox roster__admin-option col-9">

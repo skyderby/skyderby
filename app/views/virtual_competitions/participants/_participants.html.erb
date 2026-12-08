@@ -16,5 +16,9 @@
     <p class="roster__hint"><%= t('.hint') %></p>
   </header>
 
+  <% if roster.competition.categorized? %>
+    <%= render 'virtual_competitions/participants/categories', competition: roster.competition %>
+  <% end %>
+
   <%= render 'virtual_competitions/participants/list', roster: %>
 </section>

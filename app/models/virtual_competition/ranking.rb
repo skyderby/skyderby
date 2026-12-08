@@ -11,14 +11,32 @@ class VirtualCompetition
       { profile: [:country, :owner, { userpic_attachment: :blob }] }
     ].freeze
 
-    attr_reader :competition, :jump_kind, :gender, :highlight_profile_id
+    Section = Data.define(:key, :title, :scores) do
+      def leader = scores.first
+    end
 
-    def initialize(competition, interval: nil, page: nil, jump_kind: nil, gender: nil)
+    attr_reader :competition, :jump_kind, :gender, :view, :highlight_profile_id
+
+    def initialize(competition, interval: nil, page: nil, **filters)
       @competition = competition
       @interval = interval
       @page_param = page
-      @jump_kind = jump_kind if competition.jump_kind_filterable? && JUMP_KINDS.include?(jump_kind)
-      @gender = gender if GENDERS.include?(gender)
+      @jump_kind = filters[:jump_kind] if competition.jump_kind_filterable? && JUMP_KINDS.include?(filters[:jump_kind])
+      @gender = filters[:gender] if GENDERS.include?(filters[:gender])
+      @view = filters[:view].to_s.presence if competition.view_options.include?(filters[:view].to_s.presence)
+    end
+
+    def filters = { jump_kind:, gender: }
+
+    def by_categories? = competition.categorized? && view.nil?
+
+    def sections
+      return [] unless by_categories?
+
+      @sections ||= competition.category_keys.filter_map do |key|
+        scores = section_standings(key).to_a
+        Section.new(key:, title: competition.category_name(key), scores:) if scores.any?
+      end
     end
 
     def highlight_profile_id=(value)
@@ -32,6 +50,8 @@ class VirtualCompetition
     def all_scores = standings.includes(associations).order(:rank)
 
     def podium
+      return [] if by_categories?
+
       @podium ||= leaders.size == PODIUM_SIZE ? leaders : []
     end
 
@@ -48,7 +68,7 @@ class VirtualCompetition
       end
     end
 
-    delegate :jump_kind_options, :gender_options, to: :competition
+    delegate :jump_kind_options, :gender_options, :view_options, :view_name, to: :competition
 
     def rank_change_for(_score) = nil
 
@@ -56,12 +76,20 @@ class VirtualCompetition
 
     private
 
-    def standings = competition.standings(**period, jump_kind:, gender:)
+    def standings = competition.standings(**period, **filters)
 
     def period = { interval: @interval }
 
     def associations
       competition.multi_discipline? ? [*ASSOCIATIONS, { virtual_competition: :disciplines }] : ASSOCIATIONS
+    end
+
+    def section_standings(key)
+      competition.standings(**period, **filters, **category_filter(key)).includes(associations).order(:rank)
+    end
+
+    def category_filter(key)
+      key == VirtualCompetition::UNCATEGORIZED ? { uncategorized: true } : { category_id: key.to_i }
     end
 
     def leaders

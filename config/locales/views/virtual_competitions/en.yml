@@ -2,6 +2,11 @@ en:
   virtual_competitions:
     form:
       disciplines_hint: "Leave empty for a single-discipline ranking. Add two or more to score each jump in all of them at once."
+      participation:
+        open: "Everyone"
+        members_only: "Invited pilots only"
+      visibility_hint: "Unlisted and private are available only for rankings with invited pilots."
+      split_by_categories_hint: "Every participant must be assigned a category. Pilots without one are shown as “Not specified”."
     units:
       points: "pts"
     visibilities:
@@ -9,6 +14,13 @@ en:
       unlisted_competition: "Unlisted"
       private_competition: "Private"
     participants:
+      categories:
+        title: "Categories"
+        remove: "Remove category"
+        remove_confirmation: "Remove category %{name}? Its pilots will become “Not specified”."
+        empty: "Add categories to split the ranking."
+        placeholder: "Category name"
+        add: "Add category"
       participants:
         title: "Participants"
         hint: "Only participants' tracks are scored. Administrators can invite pilots and change roles."
@@ -60,6 +72,11 @@ en:
       genders:
         open: Open
         female: Female
+      categories:
+        none: "Not specified"
+      views:
+        categories: "By category"
+        open: "Open standings"
     index:
       combined_scoreboard: 'Combined scoreboard'
       combined_description: 'Grouped by suit type, with Distance, Speed and Time columns side by side.'

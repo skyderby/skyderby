@@ -2,6 +2,11 @@ ru:
   virtual_competitions:
     form:
       disciplines_hint: "Оставьте пустым для рейтинга с одной дисциплиной. Добавьте две и больше, чтобы каждый прыжок оценивался во всех сразу."
+      participation:
+        open: "Все желающие"
+        members_only: "Только приглашённые"
+      visibility_hint: "«По ссылке» и «Приватный» доступны только для рейтингов с приглашёнными пилотами."
+      split_by_categories_hint: "Каждому участнику нужно указать категорию. Пилоты без категории показываются как «Не указано»."
     units:
       points: "очк."
     visibilities:
@@ -9,6 +14,13 @@ ru:
       unlisted_competition: "По ссылке"
       private_competition: "Приватный"
     participants:
+      categories:
+        title: "Категории"
+        remove: "Удалить категорию"
+        remove_confirmation: "Удалить категорию %{name}? Её пилоты попадут в «Не указано»."
+        empty: "Добавьте категории, чтобы разделить рейтинг."
+        placeholder: "Название категории"
+        add: "Добавить категорию"
       participants:
         title: "Участники"
         hint: "Засчитываются только треки участников. Администраторы могут приглашать пилотов и менять роли."
@@ -62,6 +74,11 @@ ru:
       genders:
         open: Общий
         female: Женщины
+      categories:
+        none: "Не указано"
+      views:
+        categories: "По категориям"
+        open: "Общий зачёт"
     index:
       combined_scoreboard: 'Общий зачёт'
       combined_description: 'Разбит по типу костюма, дистанция, скорость и время — колонками рядом.'

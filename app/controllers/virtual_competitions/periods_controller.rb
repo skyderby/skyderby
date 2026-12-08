@@ -7,7 +7,8 @@ module VirtualCompetitions
 
       @ranking = @competition.ranking(
         interval: @competition.intervals.find_by!(slug: params[:id]),
-        page: params[:page], jump_kind: params[:jump_kind], gender: params[:gender]
+        page: params[:page], jump_kind: params[:jump_kind], gender: params[:gender],
+        view: params[:view]
       )
       @ranking.highlight_profile_id = params[:highlight]
     end

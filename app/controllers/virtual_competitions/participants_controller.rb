@@ -12,7 +12,7 @@ module VirtualCompetitions
 
     def create
       @participant = @competition.participants.find_or_initialize_by(profile_id: participant_params[:profile_id])
-      @participant.admin = participant_params[:admin]
+      @participant.assign_attributes(participant_params.except(:profile_id))
 
       if @participant.save
         replace_participants
@@ -25,7 +25,7 @@ module VirtualCompetitions
     def update
       participant = @competition.participants.find(params[:id])
 
-      if participant.update(admin: participant_params[:admin])
+      if participant.update(participant_params.except(:profile_id))
         replace_participants
       else
         respond_with_errors participant
@@ -45,7 +45,7 @@ module VirtualCompetitions
       authorize @competition, :manage_participants?
     end
 
-    def participant_params = params.require(:participant).permit(:profile_id, :admin)
+    def participant_params = params.require(:participant).permit(:profile_id, :admin, :category_id)
 
     def replace_participants
       respond_to do |format|

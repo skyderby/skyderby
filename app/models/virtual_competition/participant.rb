@@ -1,9 +1,12 @@
 class VirtualCompetition::Participant < ApplicationRecord
   belongs_to :virtual_competition
   belongs_to :profile
+  belongs_to :category, optional: true
 
   validates :profile_id, uniqueness: { scope: :virtual_competition_id }
+  validates :category, presence: true, if: :category_required?
   validate :admin_can_sign_in, if: :admin?
+  validate :category_from_same_competition, if: :category
 
   scope :admins, -> { where(admin: true) }
 
@@ -28,8 +31,16 @@ class VirtualCompetition::Participant < ApplicationRecord
 
   private
 
+  def category_required?
+    virtual_competition&.categorized? && (new_record? || will_save_change_to_category_id?)
+  end
+
   def admin_can_sign_in
     errors.add(:base, :admin_without_account) unless profile&.owner.is_a?(User)
+  end
+
+  def category_from_same_competition
+    errors.add(:category, :invalid) unless category.virtual_competition_id == virtual_competition_id
   end
 
   def schedule_scoring = VirtualCompetition::ParticipantScoringJob.perform_later(id)

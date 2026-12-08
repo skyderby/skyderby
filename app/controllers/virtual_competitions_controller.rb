@@ -92,6 +92,8 @@ class VirtualCompetitionsController < ApplicationController
       :display_highest_gr,
       :default_view,
       :visibility,
+      :members_only,
+      :split_by_categories,
       disciplines_attributes: %i[id discipline parameter position _destroy]
     )
   end

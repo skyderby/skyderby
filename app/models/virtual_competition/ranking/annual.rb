@@ -10,7 +10,7 @@ class VirtualCompetition
         super(competition, **)
       end
 
-      def show_rank_changes? = year == Date.current.year && !competition.multi_discipline?
+      def show_rank_changes? = year == Date.current.year && !competition.multi_discipline? && !by_categories?
 
       def rank_change_for(score)
         previous = previous_ranks[score.profile_id]
@@ -26,7 +26,7 @@ class VirtualCompetition
 
         @previous_ranks ||= Rails.cache.fetch(previous_ranks_cache_key, expires_in: 15.minutes) do
           competition
-            .standings(year:, snapshot_at: SNAPSHOT_AGE.ago, jump_kind:, gender:)
+            .standings(year:, snapshot_at: SNAPSHOT_AGE.ago, **filters)
             .pluck(:profile_id, :rank)
             .to_h
         end

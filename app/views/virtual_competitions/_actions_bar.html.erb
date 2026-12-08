@@ -14,6 +14,16 @@
       </div>
     <% end %>
 
+    <% if ranking.view_options.any? %>
+      <div class="tab-bar tab-bar--view">
+        <% ranking.view_options.each do |view| %>
+          <%= link_to ranking.view_name(view),
+                      url_for(current_params.merge(view:, page: nil)),
+                      class: class_names('tab-bar-item', 'active' => ranking.view == view) %>
+        <% end %>
+      </div>
+    <% end %>
+
     <div class="tab-bar tab-bar--gender">
       <% ranking.gender_options.each do |gender| %>
         <%= link_to t("virtual_competitions.show.genders.#{gender || 'open'}"),

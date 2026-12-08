@@ -1,4 +1,4 @@
-<% filters = @ranking ? { jump_kind: @ranking.jump_kind, gender: @ranking.gender }.compact_blank : {} %>
+<% filters = @ranking ? { jump_kind: @ranking.jump_kind, gender: @ranking.gender, view: @ranking.view }.compact_blank : {} %>
 
 <div class="page-nav" data-controller="page-nav">
   <% overall_path = virtual_competition_overall_path(@competition) %>

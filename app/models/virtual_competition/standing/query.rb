@@ -5,7 +5,9 @@ class VirtualCompetition::Standing
       snapshot_at: 'tracks.recorded_at < :snapshot_at',
       suit_id: 'tracks.suit_id = :suit_id',
       jump_kind: 'tracks.kind = :jump_kind',
-      gender: 'profiles.gender = :gender'
+      gender: 'profiles.gender = :gender',
+      category_id: 'participants.category_id = :category_id',
+      uncategorized: 'participants.category_id IS NULL'
     }.freeze
 
     def initialize(period: nil, wind_cancelled: false, multi_discipline: true, **filters)
@@ -137,8 +139,15 @@ class VirtualCompetition::Standing
         FROM virtual_competition_results results
           INNER JOIN tracks ON tracks.id = results.track_id
           #{'INNER JOIN profiles ON profiles.id = tracks.profile_id' if filters.key?(:gender)}
+          #{participants_join if filters.key?(:category_id) || filters.key?(:uncategorized)}
         WHERE #{conditions.join(' AND ')}
       SQL
+    end
+
+    def participants_join
+      'INNER JOIN virtual_competition_participants participants ' \
+        'ON participants.virtual_competition_id = results.virtual_competition_id ' \
+        'AND participants.profile_id = tracks.profile_id'
     end
 
     def conditions

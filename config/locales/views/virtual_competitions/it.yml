@@ -2,6 +2,11 @@ it:
   virtual_competitions:
     form:
       disciplines_hint: "Lascia vuoto per una classifica a disciplina singola. Aggiungine due o più per valutare ogni salto in tutte contemporaneamente."
+      participation:
+        open: "Tutti"
+        members_only: "Solo piloti invitati"
+      visibility_hint: "Non elencata e privata sono disponibili solo per classifiche con piloti invitati."
+      split_by_categories_hint: "Ogni partecipante deve avere una categoria. I piloti senza categoria sono mostrati come «Non specificata»."
     units:
       points: "pt"
     visibilities:
@@ -9,6 +14,13 @@ it:
       unlisted_competition: "Non in elenco"
       private_competition: "Privato"
     participants:
+      categories:
+        title: "Categorie"
+        remove: "Rimuovi categoria"
+        remove_confirmation: "Rimuovere la categoria %{name}? I suoi piloti passeranno a «Non specificata»."
+        empty: "Aggiungi categorie per dividere la classifica."
+        placeholder: "Nome della categoria"
+        add: "Aggiungi categoria"
       participants:
         title: "Partecipanti"
         hint: "Vengono valutate solo le tracce dei partecipanti. Gli amministratori possono invitare piloti e cambiare i ruoli."
@@ -82,6 +94,11 @@ it:
       genders:
         open: Open
         female: Donne
+      categories:
+        none: "Non specificata"
+      views:
+        categories: "Per categoria"
+        open: "Classifica generale"
     person_details:
       personal_total: "Punti personali"
       counted_jump: "In classifica: %{points} %{unit}"

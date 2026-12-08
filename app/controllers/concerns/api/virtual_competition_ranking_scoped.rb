@@ -15,7 +15,9 @@ module Api
         end
     end
 
-    def ranking_params = { page: params[:page], jump_kind: params[:jump_kind], gender: params[:gender] }
+    def ranking_params
+      { page: params[:page], jump_kind: params[:jump_kind], gender: params[:gender], view: params[:view] }
+    end
 
     def highlight(ranking)
       ranking.tap { |r| r.highlight_profile_id = params[:highlight] }

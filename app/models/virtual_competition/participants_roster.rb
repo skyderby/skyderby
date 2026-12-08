@@ -22,7 +22,11 @@ class VirtualCompetition::ParticipantsRoster
   private
 
   def standings
-    @standings ||= competition.standings.index_by(&:profile_id)
+    @standings ||= ranked_scores.index_by(&:profile_id)
+  end
+
+  def ranked_scores
+    competition.categorized? ? competition.ranking.sections.flat_map(&:scores) : competition.standings
   end
 
   def scored_tracks_counts

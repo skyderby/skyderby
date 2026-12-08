@@ -23,6 +23,25 @@ class VirtualCompetitions::OverallsControllerTest < ActionDispatch::IntegrationT
     assert_select '.tab-bar--jump-kind .tab-bar-item.active', text: 'All'
   end
 
+  test 'split competition shows category sections and switches to open standings' do
+    @competition.update!(members_only: true)
+    newbies = @competition.categories.create!(name: 'Newbies')
+    @competition.participants.create!(profile: profiles(:john), category: newbies)
+    @competition.participants.create!(profile: profiles(:maynard))
+    @competition.update!(split_by_categories: true)
+
+    get virtual_competition_overall_path(virtual_competition_id: @competition.id)
+
+    assert_select '.tab-bar--view .tab-bar-item.active', text: 'By category'
+    assert_select '.vc-scoreboard__section', 2
+    assert_select '.vc-scoreboard__section', text: 'Newbies'
+
+    get virtual_competition_overall_path(virtual_competition_id: @competition.id, view: 'open')
+
+    assert_select '.tab-bar--view .tab-bar-item.active', text: 'Open standings'
+    assert_select '.vc-scoreboard__section', 0
+  end
+
   test 'filters scoreboard by selected jump kind' do
     get virtual_competition_overall_path(virtual_competition_id: @competition.id, jump_kind: 'base')
 
