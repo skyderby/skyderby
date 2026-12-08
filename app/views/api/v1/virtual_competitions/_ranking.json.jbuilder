@@ -22,10 +22,11 @@ json.worldwide competition.worldwide?
 json.show_rank_changes ranking.show_rank_changes?
 json.pagination do
   if ranking.by_categories?
+    count = ranking.sections.sum { it.scores.size }
     json.page 1
-    json.per_page ranking.sections.sum { it.scores.size }
+    json.per_page count
     json.total_pages 1
-    json.total_count ranking.sections.sum { it.scores.size }
+    json.total_count count
   else
     json.page scores.current_page
     json.per_page scores.limit_value
@@ -45,7 +46,8 @@ if ranking.by_categories?
     end
   end
   json.scores do
-    json.array!(ranking.sections.flat_map { |section| section.scores.map { [it, section.leader] } }) do |(score, leader)|
+    rows = ranking.sections.flat_map { |section| section.scores.map { [it, section.leader] } }
+    json.array!(rows) do |(score, leader)|
       json.partial! score_partial, score:, ranking:, leader:
     end
   end
