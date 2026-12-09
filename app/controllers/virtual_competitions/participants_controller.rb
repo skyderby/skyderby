@@ -13,6 +13,7 @@ module VirtualCompetitions
     def create
       @participant = @competition.participants.find_or_initialize_by(profile_id: participant_params[:profile_id])
       @participant.assign_attributes(participant_params.except(:profile_id))
+      @participant.admin = true if @participant.admin_was
 
       if @participant.save
         replace_participants

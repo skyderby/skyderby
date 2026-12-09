@@ -87,4 +87,19 @@ class VirtualCompetitions::ParticipantsControllerTest < ActionDispatch::Integrat
     assert_equal category, participant.reload.category
     assert_select 'turbo-stream[target=participants] select[name="participant[category_id]"]', 2
   end
+
+  test 'adding an existing administrator again keeps them an administrator' do
+    @competition.update!(split_by_categories: true)
+    category = @competition.categories.create!(name: 'Pro')
+
+    post virtual_competition_participants_path(@competition),
+         params: { participant: { profile_id: profiles(:event_responsible).id, admin: '0', category_id: category.id } },
+         as: :turbo_stream
+
+    assert_response :success
+    participant = virtual_competition_participants(:event_responsible_admin_in_feather_challenge).reload
+    assert_predicate participant, :admin?
+    assert_equal category, participant.category
+    assert @competition.manageable_by?(users(:event_responsible))
+  end
 end

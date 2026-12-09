@@ -12,6 +12,7 @@ module Api
         def create
           participant = @competition.participants.find_or_initialize_by(profile_id: params[:profile_id])
           participant.assign_attributes(admin: cast_boolean(params[:admin]), **category_attributes)
+          participant.admin = true if participant.admin_was
           return render_errors(participant.errors.full_messages, status: :unprocessable_content) unless participant.save
 
           render_roster(status: :created)
