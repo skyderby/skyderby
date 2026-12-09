@@ -27,6 +27,15 @@ class Api::V1::VirtualCompetitions::ParticipantsControllerTest < ActionDispatch:
     assert_predicate @competition.participants.find_by!(profile: profiles(:admin)), :admin?
   end
 
+  test '#create of an existing administrator keeps their role' do
+    post api_v1_virtual_competition_participants_path(@competition),
+         params: { profile_id: profiles(:event_responsible).id, admin: false },
+         headers: bearer(:event_responsible_write), as: :json
+
+    assert_response :created
+    assert_predicate @competition.participants.find_by!(profile: profiles(:event_responsible)), :admin?
+  end
+
   test '#update changes the role and #destroy removes the participant' do
     participant = @competition.participants.find_by!(profile: profiles(:regular_user))
 
