@@ -45,4 +45,34 @@ class VirtualCompetition::MembershipTest < ActiveSupport::TestCase
 
     assert_includes VirtualCompetition.open_to_profile(profiles(:john).id), @competition
   end
+
+  test 'changing scoring settings rescores participants tracks' do
+    assert_enqueued_with(job: VirtualCompetition::RescoringJob, args: [@competition.id]) do
+      @competition.update!(period_from: 1.year.ago.to_date)
+    end
+  end
+
+  test 'changing visibility does not rescore' do
+    assert_no_enqueued_jobs(only: VirtualCompetition::RescoringJob) do
+      @competition.update!(visibility: :unlisted_competition)
+    end
+  end
+
+  test 'rescoring picks up tracks that moved into the period and drops the rest' do
+    track = create_track_from_file '06-38-21_SimonP.CSV', kind: :base, pilot: profiles(:regular_user)
+    @competition.update_columns(period_from: track.recorded_at.to_date + 1.day)
+    @competition.participants.find_each(&:score_tracks)
+
+    assert_not @competition.results.exists?(track:)
+
+    @competition.update_columns(period_from: track.recorded_at.to_date)
+    @competition.rescore_participants
+
+    assert @competition.results.exists?(track:)
+
+    @competition.update_columns(period_from: track.recorded_at.to_date + 1.day)
+    @competition.rescore_participants
+
+    assert_not @competition.results.exists?(track:)
+  end
 end
