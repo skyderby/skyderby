@@ -32,6 +32,23 @@ class EventTest < ActiveSupport::TestCase
     assert_predicate track, :public_track?
   end
 
+  test 'enqueues online competition scoring only after the visibility change commits' do
+    event = create :event, visibility: Event.visibilities[:private_event]
+    section = create :event_section, event: event
+    competitor = create :event_competitor, category: section
+    round = create :event_round, event: event
+    track = create :empty_track, visibility: Track.visibilities[:unlisted_track]
+    create :event_result, competitor: competitor, round: round, track: track
+
+    assert_enqueued_with job: OnlineCompetitionJob, args: [track.id] do
+      PerformanceCompetition.transaction do
+        assert_no_enqueued_jobs only: OnlineCompetitionJob do
+          event.public_event!
+        end
+      end
+    end
+  end
+
   test 'changes visibility to unlisted from public makes tracks unlisted' do
     event = create :event, visibility: PerformanceCompetition.visibilities[:public_event]
     section = create :event_section, event: event

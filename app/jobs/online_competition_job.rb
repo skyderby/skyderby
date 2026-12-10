@@ -1,4 +1,6 @@
 class OnlineCompetitionJob < ApplicationJob
+  self.enqueue_after_transaction_commit = true
+
   def perform(track_id)
     @track = Track.find_by(id: track_id)
     return unless @track

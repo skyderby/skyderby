@@ -10,6 +10,8 @@ class VirtualCompetition < ApplicationRecord
       validates :visibility, inclusion: { in: %w[public_competition], message: :requires_members_only },
                              unless: :members_only?
 
+      after_update_commit :schedule_participants_rescoring, if: :participants_rescoring_needed?
+
       scope :listed, -> { public_competition }
       scope :with_participant, ->(profile_id) {
         where(id: Participant.where(profile_id:).select(:virtual_competition_id))
@@ -22,6 +24,10 @@ class VirtualCompetition < ApplicationRecord
         listed.or(with_participant(user.profile&.id))
       }
     end
+
+    SCORING_ATTRIBUTES = %w[
+      period_from period_to jumps_kind suits_kind place_id finish_line_id discipline discipline_parameter members_only
+    ].freeze
 
     UNCATEGORIZED = 'none'.freeze
     OPEN_VIEW = 'open'.freeze
@@ -59,5 +65,18 @@ class VirtualCompetition < ApplicationRecord
     end
 
     def participant?(profile) = profile.present? && participants.exists?(profile:)
+
+    def rescore_participants
+      return unless members_only?
+
+      results.delete_all
+      participants.find_each(&:score_tracks)
+    end
+
+    private
+
+    def participants_rescoring_needed? = members_only? && saved_changes.keys.intersect?(SCORING_ATTRIBUTES)
+
+    def schedule_participants_rescoring = RescoringJob.perform_later(id)
   end
 end
