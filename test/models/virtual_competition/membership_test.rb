@@ -1,6 +1,8 @@
 require 'test_helper'
 
 class VirtualCompetition::MembershipTest < ActiveSupport::TestCase
+  include ActiveJob::TestHelper
+
   setup do
     @competition = virtual_competitions(:feather_challenge)
   end
