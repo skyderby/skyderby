@@ -67,6 +67,9 @@ ru:
         raw_gr: 'Качество (Нефильтр.)'
         wind_effect: Влияние ветра
     spd:
+      tooltip:
+        excl_wind: Без ветра
+        wind: Ветер
       title: Скорость
       axis:
         speed: 'Скорость, %{unit}'

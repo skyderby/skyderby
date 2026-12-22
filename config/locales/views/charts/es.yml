@@ -66,6 +66,9 @@ es:
         gr: 'Calidad'
         raw_gr: 'Calidad (bruta)'
     spd:
+      tooltip:
+        excl_wind: Sin viento
+        wind: Viento
       title: Velocidad
       axis:
         speed: 'Velocidad, %{unit}'

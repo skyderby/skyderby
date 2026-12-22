@@ -66,6 +66,9 @@ de:
         gr: 'Qualität'
         raw_gr: 'Qualität (Roh)'
     spd:
+      tooltip:
+        excl_wind: Ohne Wind
+        wind: Wind
       title: Geschwindigkeit
       axis:
         speed: 'Geschwindigkeit, %{unit}'

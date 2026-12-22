@@ -148,6 +148,11 @@
     color: var(--gray-70);
   }
 
+  .ts-chart__tooltip-detail {
+    padding: 0 0 4px 14px;
+    color: var(--gray-70);
+  }
+
   .ts-chart__tooltip-swatch {
     display: inline-block;
     width: 8px;

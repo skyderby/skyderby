@@ -67,6 +67,9 @@ fr:
         raw_gr: Finesse (Brut)
         wind_effect: Effet du vent
     spd:
+      tooltip:
+        excl_wind: Sans vent
+        wind: Vent
       title: Vitesse
       axis:
         speed: 'Vitesse, %{unit}'
