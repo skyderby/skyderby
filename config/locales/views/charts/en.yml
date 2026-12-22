@@ -67,6 +67,9 @@ en:
         raw_gr: 'G/R (Raw)'
         wind_effect: Wind effect
     spd:
+      tooltip:
+        excl_wind: Excl. wind
+        wind: Wind
       title: Speed
       axis:
         speed: 'Speed, %{unit}'

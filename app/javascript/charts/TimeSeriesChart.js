@@ -787,7 +787,7 @@ export default class TimeSeriesChart {
       dot.hidden = !visible || series.type === 'range'
       if (!visible) return
 
-      rows.push({ series, pointIndex })
+      if (series.tooltip !== false) rows.push({ series, pointIndex })
       if (dot.hidden) return
 
       const dx = this.x(series.xs[pointIndex]).toFixed(1)
@@ -824,6 +824,9 @@ export default class TimeSeriesChart {
           value.insertAdjacentHTML('beforeend', series.acceleration(pointIndex))
         }
         row.append(swatch, document.createTextNode(`${series.name}: `), value)
+        if (series.details) {
+          row.insertAdjacentHTML('beforeend', series.details(pointIndex))
+        }
         nodes.push(row)
       })
 

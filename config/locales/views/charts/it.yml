@@ -67,6 +67,9 @@ it:
         raw_gr: 'G/R (Raw)'
         wind_effect: Effetto del vento
     spd:
+      tooltip:
+        excl_wind: Senza vento
+        wind: Vento
       title: Velocità
       axis:
         speed: 'Velocità, %{unit}'

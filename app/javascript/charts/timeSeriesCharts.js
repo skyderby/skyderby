@@ -2,6 +2,7 @@ import TimeSeriesChart from './TimeSeriesChart'
 import { calculateCumulativeDistance } from './altitudeDistance'
 import { convertSpeed, convertLength, speedUnitLabel, lengthUnitLabel } from 'utils/units'
 import { accelerationHtml } from './svg/format'
+import { speedWithoutWindHtml, windSplitHtml } from './svg/windSplit'
 import { accelerationAt } from 'utils/tracks/playback/indicators'
 
 const GLIDE_COLOR = '#37889B'
@@ -59,6 +60,29 @@ const speedValue =
 
 const speedAcceleration = (points, key) => i =>
   accelerationHtml(accelerationAt(points, i)?.[key])
+
+const groundSpeedDetails =
+  (points, { units, labels }) =>
+  i => {
+    const { hSpeed, zerowindHSpeed } = points[i]
+    if (!Number.isFinite(hSpeed) || !Number.isFinite(zerowindHSpeed)) return ''
+
+    return windSplitHtml(
+      Math.round(convertSpeed(hSpeed, units)),
+      Math.round(convertSpeed(zerowindHSpeed, units)),
+      labels
+    )
+  }
+
+const fullSpeedDetails =
+  (points, { units, labels }) =>
+  i => {
+    const { vSpeed, zerowindHSpeed } = points[i]
+    const withoutWind = Math.hypot(zerowindHSpeed, vSpeed)
+    if (!Number.isFinite(withoutWind)) return ''
+
+    return speedWithoutWindHtml(Math.round(convertSpeed(withoutWind, units)), labels)
+  }
 
 const lengthValue =
   (points, key, { units, labels }) =>
@@ -132,7 +156,7 @@ const glideWindSeries = (points, xs, { labels }, options = {}) => ({
   ...options
 })
 
-const speedSeries = (points, xs, ctx) => [
+const speedSeries = (points, xs, ctx, { windCancellation = false } = {}) => [
   {
     code: 'ground_speed',
     name: ctx.labels.t('charts.all_data.series.horiz_speed'),
@@ -140,7 +164,8 @@ const speedSeries = (points, xs, ctx) => [
     xs,
     ys: speedValues(points, 'hSpeed', ctx),
     value: speedValue(points, 'hSpeed', ctx),
-    acceleration: speedAcceleration(points, 'hSpeedAccel')
+    acceleration: speedAcceleration(points, 'hSpeedAccel'),
+    details: windCancellation ? groundSpeedDetails(points, ctx) : null
   },
   {
     code: 'vertical_speed',
@@ -159,7 +184,8 @@ const speedSeries = (points, xs, ctx) => [
     xs,
     ys: speedValues(points, 'fullSpeed', ctx),
     value: speedValue(points, 'fullSpeed', ctx),
-    acceleration: speedAcceleration(points, 'fullSpeedAccel')
+    acceleration: speedAcceleration(points, 'fullSpeedAccel'),
+    details: windCancellation ? fullSpeedDetails(points, ctx) : null
   }
 ]
 
@@ -172,8 +198,7 @@ const speedWindSeries = (points, xs, ctx) => ({
   xs,
   ysLow: speedValues(points, 'hSpeed', ctx),
   ysHigh: speedValues(points, 'zerowindHSpeed', ctx),
-  value: i =>
-    `${signed(String(Math.round(convertSpeed(points[i].zerowindHSpeed - points[i].hSpeed, ctx.units))))} ${speedUnitLabel(ctx.units, ctx.labels)}`
+  tooltip: false
 })
 
 const compareSpeedSeries = (points, xs, ctx, name) =>
@@ -271,7 +296,7 @@ export const buildGlideChart = (container, points, options = {}) => {
 
 export const buildSpeedChart = (container, points, options = {}) => {
   const { xs, ctx, compareXs, chartOptions } = context(points, options)
-  const series = speedSeries(points, xs, ctx)
+  const series = speedSeries(points, xs, ctx, options)
 
   if (options.windCancellation) series.push(speedWindSeries(points, xs, ctx))
   if (compareXs) {
@@ -351,7 +376,7 @@ export const buildCombinedChart = (container, points, options = {}) => {
       axis: 'altitude',
       visible: false
     }),
-    ...speedSeries(points, xs, ctx).map(item => ({ ...item, axis: 'speed' })),
+    ...speedSeries(points, xs, ctx, options).map(item => ({ ...item, axis: 'speed' })),
     options.windCancellation && { ...speedWindSeries(points, xs, ctx), axis: 'speed' },
     glideSeries(points, xs, ctx, { axis: 'glide' }),
     options.windCancellation && glideWindSeries(points, xs, ctx, { axis: 'glide' }),
@@ -442,7 +467,7 @@ export const buildSpeedSkydivingChart = (container, points, options = {}) => {
       color: COMBINED_HEIGHT_COLOR,
       axis: 'altitude'
     }),
-    ...speedSeries(points, xs, ctx).map(item => ({ ...item, axis: 'speed' })),
+    ...speedSeries(points, xs, ctx, options).map(item => ({ ...item, axis: 'speed' })),
     options.windCancellation && { ...speedWindSeries(points, xs, ctx), axis: 'speed' },
     glideSeries(points, xs, ctx, { axis: 'glide' }),
     options.windCancellation && glideWindSeries(points, xs, ctx, { axis: 'glide' }),

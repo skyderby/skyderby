@@ -8,6 +8,7 @@ module JsLabelsHelper
       charts.gr.series.wind_effect
       charts.spd.title
       charts.spd.series.wind_effect
+      charts.spd.tooltip
       charts.sep.series
       charts.elev.title
       charts.elev.series
