@@ -8,7 +8,7 @@ class TerrainProfile < ApplicationRecord
   belongs_to :track, optional: true
 
   has_many :measurements,
-           -> { order(:altitude) },
+           -> { order(:distance, :altitude) },
            dependent: :delete_all,
            inverse_of: :terrain_profile
 

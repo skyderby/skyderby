@@ -72,6 +72,14 @@ class TerrainProfileTest < ActiveSupport::TestCase
                  terrain_profile.reload.measurements.pluck(:altitude, :distance)
   end
 
+  test 'measurements are ordered by distance from the exit' do
+    terrain_profile = terrain_profiles(:hellesylt_steep)
+    terrain_profile.update!(measurements_text: "0 0\n239 88\n239 85\n240 63\n241 92\n243 69")
+
+    assert_equal [[0, 0], [240, 63], [243, 69], [239, 85], [239, 88], [241, 92]],
+                 terrain_profile.reload.measurements.pluck(:altitude, :distance)
+  end
+
   test '#measurements_text= rejects malformed lines' do
     terrain_profile = terrain_profiles(:hellesylt_steep)
     terrain_profile.measurements_text = "0 0\nnot a measurement"
