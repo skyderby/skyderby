@@ -1,5 +1,5 @@
 <%# locals: (event:) %>
-<% meta = Events::MetaTags.new(event, url: polymorphic_url(event)) %>
+<% meta = Events::MetaTags.new(event, url: polymorphic_url(event), default_image_url: asset_url('landing/og_cover.png')) %>
 <% provide :title, event.name %>
 <% provide :description, meta.description if meta.indexable? %>
 
