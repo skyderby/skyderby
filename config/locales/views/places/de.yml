@@ -1,5 +1,7 @@
 de:
   places:
+    form:
+      time_zone_hint: 'Leer lassen, um sie anhand der Koordinaten zu ermitteln'
     index:
       new: 'Hinzufügen'
       title: 'Orte'

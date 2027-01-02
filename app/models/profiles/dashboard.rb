@@ -44,7 +44,7 @@ module Profiles
         tracks.where(kind: current_activity)
               .where.not(recorded_at: nil)
               .distinct
-              .pluck(Arel.sql('EXTRACT(YEAR FROM recorded_at)::int'))
+              .pluck(Arel.sql("EXTRACT(YEAR FROM #{Track::RECORDED_ON_SQL})::int"))
               .sort
               .reverse
     end
@@ -410,7 +410,7 @@ module Profiles
     def in_selected_year(relation)
       return relation unless selected_year
 
-      relation.where('EXTRACT(YEAR FROM tracks.recorded_at) = ?', selected_year)
+      relation.merge(Track.by_year(selected_year))
     end
   end
 end

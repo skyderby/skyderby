@@ -1,5 +1,7 @@
 fr:
   places:
+    form:
+      time_zone_hint: 'Laissez vide pour le déterminer à partir des coordonnées'
     index:
       new: Nouveau
       title: Lieux

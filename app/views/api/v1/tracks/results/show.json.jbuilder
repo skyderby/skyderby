@@ -23,7 +23,7 @@ json.online_results @results.online_results do |result|
   json.group_name competition.group_name
   json.discipline competition.discipline
   json.annual competition.annual?
-  json.year competition.annual? ? @results.recorded_at&.year : nil
+  json.year competition.annual? ? @results.recorded_on&.year : nil
   json.result format_result(result.result, competition)
   json.unit competition_unit(competition)
   json.valid result.valid?

@@ -73,6 +73,6 @@ class PlacesController < ApplicationController
   end
 
   def place_params
-    params.require(:place).permit(:name, :country_id, :latitude, :longitude, :msl, :kind)
+    params.require(:place).permit(:name, :country_id, :latitude, :longitude, :msl, :kind, :time_zone)
   end
 end

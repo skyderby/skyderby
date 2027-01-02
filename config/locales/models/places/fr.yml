@@ -9,6 +9,7 @@ fr:
         latitude: Latitude
         longitude: Longitude
         msl: Hauteur (MSL)
+        time_zone: 'Fuseau horaire'
     errors:
       models:
         place:

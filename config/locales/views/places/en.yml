@@ -1,5 +1,7 @@
 en:
   places:
+    form:
+      time_zone_hint: 'Leave empty to detect it from the coordinates'
     index:
       new: 'Add'
       title: 'Places'

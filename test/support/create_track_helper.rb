@@ -11,6 +11,7 @@ module CreateTrackHelper
       owner: pilot.owner,
       suit: suit
     }
+    args[:recorded_on] ||= args[:recorded_at].to_date if args[:recorded_at]
     CreateTrackService.call(params).tap { |track| track.update!(args) }
   end
 end

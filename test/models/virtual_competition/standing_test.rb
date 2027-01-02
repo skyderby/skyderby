@@ -225,6 +225,15 @@ class VirtualCompetition::StandingTest < ActiveSupport::TestCase
     assert_in_delta 200, scores.first.result
   end
 
+  test 'season follows the local date of the jump' do
+    create_result @competition, @john, 2000, '2026-12-31 22:38'
+    create_result @competition, @alex, 1900, '2026-12-31 22:38'
+    @competition.results.find_by(result: 2000).track.update_columns(recorded_on: '2027-01-01')
+
+    assert_equal [@john], @competition.standings(year: 2027).map(&:profile)
+    assert_equal [@alex], @competition.standings(year: 2026).map(&:profile)
+  end
+
   test 'multi-discipline gender filter scores against the filtered field' do
     @alex.update!(gender: :female)
     add_jump @john, distance: 100, flare: 20

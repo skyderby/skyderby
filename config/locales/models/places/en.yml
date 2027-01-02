@@ -10,6 +10,7 @@ en:
         latitude: Latitude
         longitude: Longitude
         msl: Elevation (MSL)
+        time_zone: 'Time zone'
       place/photo:
         image: File with photo
     errors:

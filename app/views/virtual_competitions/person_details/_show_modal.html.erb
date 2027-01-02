@@ -37,7 +37,7 @@
         <% best = @details.best?(record) %>
         <div class="<%= class_names(grid_class, 'vc-jumps__row', 'vc-jumps__row--best' => best) %>" style="<%= grid_style %>">
           <div class="vc-md-cell--main vc-jumps__main">
-            <span class="vc-jumps__date"><%= record.track.recorded_at&.strftime('%d.%m.%Y') %></span>
+            <span class="vc-jumps__date"><%= record.track.recorded_on&.strftime('%d.%m.%Y') %></span>
             <div class="vc-scoreboard__meta">
               <% if record.suit %>
                 <span class="vc-scoreboard__suit">

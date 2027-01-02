@@ -57,6 +57,15 @@
     </div>
 
     <div class="grid">
+      <%= f.label :time_zone, class: 'col-4', for: :time_zone %>
+      <div class="col-8">
+        <% options = options_for_select(Place.time_zone_names, @place.time_zone) %>
+        <%= render 'hot_select/local_select', form: f, name: :time_zone, options: %>
+        <small><%= t('places.form.time_zone_hint') %></small>
+      </div>
+    </div>
+
+    <div class="grid">
       <div class="col-start-5 col-8">
         <%= f.submit t('general.save'), class: 'button button--primary' %>
       </div>

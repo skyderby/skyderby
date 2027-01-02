@@ -9,6 +9,7 @@ it:
         latitude: Latitudine
         longitude: Longitudine
         msl: Altitudine (Sul Livello del Mare)
+        time_zone: 'Fuso orario'
     errors:
       models:
         place:

@@ -1,5 +1,7 @@
 it:
   places:
+    form:
+      time_zone_hint: 'Lascia vuoto per rilevarlo dalle coordinate'
     index:
       new: 'Aggiungi'
       title: 'Luoghi'

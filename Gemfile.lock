@@ -521,6 +521,8 @@ GEM
     turbo-rails (2.0.21)
       actionpack (>= 7.1.0)
       railties (>= 7.1.0)
+    tzf (2.1.0-arm64-darwin)
+    tzf (2.1.0-x86_64-linux)
     tzinfo (2.0.6)
       concurrent-ruby (~> 1.0)
     unicode (0.4.4.5)
@@ -614,6 +616,7 @@ DEPENDENCIES
   terser
   thruster
   turbo-rails
+  tzf (~> 2.1)
   vcr
   vincenty_distance
   webmock

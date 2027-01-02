@@ -28,7 +28,7 @@
 
 class Track < ApplicationRecord
   include Ownerable, WeatherData
-  include Track::Permissions
+  include Track::Permissions, Track::RecordedOn
 
   MAX_GROUND_VERTICAL_ACCURACY = 10
 
@@ -103,7 +103,7 @@ class Track < ApplicationRecord
   scope :sorted_by_speed, ->(dir) { left_joins(:speed).order("track_results.result #{dir} NULLS LAST") }
   scope :sorted_by_distance, ->(dir) { left_joins(:distance).order("track_results.result #{dir} NULLS LAST") }
   scope :sorted_by_time, ->(dir) { left_joins(:time).order("track_results.result #{dir} NULLS LAST") }
-  scope :by_year, ->(year) { where('EXTRACT(YEAR FROM tracks.recorded_at) IN (?)', Array(year)) }
+  scope :by_year, ->(year) { where("EXTRACT(YEAR FROM #{RECORDED_ON_SQL}) IN (?)", Array(year)) }
   scope :bookmarked_by, ->(user) { where(id: Track::Bookmark.where(user_id: user.id).select(:track_id)) }
 
   delegate :tracksuit?, :wingsuit?, :slick?, to: :suit, allow_nil: true

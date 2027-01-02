@@ -47,6 +47,13 @@ class PlacesControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
+  test 'admin user sets the time zone' do
+    sign_in @admin_user
+    patch place_path(@place), params: { place: { time_zone: 'Australia/Brisbane' } }
+
+    assert_equal 'Australia/Brisbane', @place.reload.time_zone
+  end
+
   test 'admin user #edit' do
     sign_in @admin_user
     get edit_place_path(@place)

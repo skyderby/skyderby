@@ -1,0 +1,4 @@
+es:
+  places:
+    form:
+      time_zone_hint: 'Déjalo vacío para detectarla a partir de las coordenadas'

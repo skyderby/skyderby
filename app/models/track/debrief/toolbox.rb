@@ -273,7 +273,7 @@ class Track::Debrief::Toolbox
     (efficiency.to_f / 100) * conversion * (speed**2) / (2 * Track::FlightMetrics::GRAVITY)
   end
 
-  def field = @field ||= Track::Debrief::Field.new(discipline, year: debrief.track.recorded_at.year)
+  def field = @field ||= Track::Debrief::Field.new(discipline, year: debrief.track.recorded_on.year)
 
   def allowed_track_ids
     @allowed_track_ids ||= Set.new(
