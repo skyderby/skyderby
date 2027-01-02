@@ -1,0 +1,21 @@
+fr:
+  ai_connector:
+    authorization:
+      title: "Connexion à Skyderby"
+      prompt_html: "<strong>%{client}</strong> demande l’accès à votre compte Skyderby"
+      signed_in_as: "Vous êtes connecté en tant que %{name}."
+      able_to: "L’application pourra :"
+      scopes:
+        mcp: "voir votre profil, vos tracks (y compris privés), les totaux du carnet de sauts et les classements en ligne"
+        read: "lire vos données Skyderby"
+        write: "importer et modifier vos tracks et d’autres données"
+      read_only: "Elle ne pourra rien modifier ni supprimer."
+      destination: "Après votre accord, vous serez redirigé vers %{host}. Continuez uniquement si vous avez lancé cette connexion vous-même."
+      allow: "Autoriser"
+      deny: "Annuler"
+      failed: "Connexion impossible"
+    connected_apps:
+      title: "Applications connectées"
+      empty: "Aucune application connectée."
+      since: "Connectée le %{date}"
+      disconnect: "Déconnecter"

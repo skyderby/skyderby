@@ -6,7 +6,15 @@ Skyderby::Application.routes.draw do
   get '/.well-known/assetlinks.json', to: 'android_asset_links#show', as: :android_asset_links
   mount ActionCable.server, at: '/cable'
 
+  get '/.well-known/oauth-protected-resource(/mcp)', to: 'oauth/protected_resources#show',
+                                                     as: :oauth_protected_resource, format: false
+  get '/.well-known/oauth-authorization-server', to: 'oauth/authorization_servers#show',
+                                                 as: :oauth_authorization_server, format: false
+
   use_doorkeeper
+
+  post '/oauth/register', to: 'oauth/registrations#create', as: :oauth_registration
+  resource :mcp, only: %i[show create destroy], controller: 'mcp'
 
   get '/up', to: 'rails/health#show'
 
@@ -674,6 +682,7 @@ Skyderby::Application.routes.draw do
   end
 
   resource :support, only: :show
+  resource :ai_connector, only: :show, path: 'ai-connector'
   resource :privacy, only: :show
   resource :flysight_config, only: :show, path: 'flysight-config'
   resource :terms, only: :show

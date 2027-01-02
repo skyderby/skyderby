@@ -1,0 +1,20 @@
+<% content_for :title, t('ai_connector.connected_apps.title') %>
+
+<div class="content-block">
+  <h2><%= t('ai_connector.connected_apps.title') %></h2>
+
+  <% if @applications.empty? %>
+    <p><%= t('ai_connector.connected_apps.empty') %></p>
+  <% end %>
+
+  <% @applications.each do |application| %>
+    <div>
+      <strong><%= application.name %></strong>
+      <div class="form-hint">
+        <%= t('ai_connector.connected_apps.since', date: l(application.created_at.to_date)) %>
+      </div>
+    </div>
+    <%= button_to t('ai_connector.connected_apps.disconnect'), oauth_authorized_application_path(application),
+                  method: :delete, class: 'button', form: { data: { turbo: false } } %>
+  <% end %>
+</div>

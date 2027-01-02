@@ -1,0 +1,21 @@
+en:
+  ai_connector:
+    authorization:
+      title: "Connect to Skyderby"
+      prompt_html: "<strong>%{client}</strong> wants access to your Skyderby account"
+      signed_in_as: "You are signed in as %{name}."
+      able_to: "It will be able to:"
+      scopes:
+        mcp: "see your profile, tracks (private ones too), logbook totals and online rankings"
+        read: "read your Skyderby data"
+        write: "upload and change your tracks and other data"
+      read_only: "It can’t change or delete anything."
+      destination: "After you allow it, you will be sent to %{host}. Continue only if you started this connection yourself."
+      allow: "Allow"
+      deny: "Cancel"
+      failed: "Could not connect"
+    connected_apps:
+      title: "Connected apps"
+      empty: "No apps are connected."
+      since: "Connected %{date}"
+      disconnect: "Disconnect"

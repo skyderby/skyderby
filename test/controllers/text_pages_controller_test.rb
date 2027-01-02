@@ -1,8 +1,8 @@
 require 'test_helper'
 
 class TextPagesControllerTest < ActionDispatch::IntegrationTest
-  test 'support, privacy and terms are public' do
-    [support_path, privacy_path, terms_path].each do |path|
+  test 'support, privacy, terms and the AI connector page are public' do
+    [support_path, privacy_path, terms_path, ai_connector_path].each do |path|
       get path
 
       assert_response :success

@@ -67,6 +67,15 @@
     flex-direction: column;
     gap: 0.75rem;
   }
+  .sign-in-page ul {
+    list-style: disc;
+    margin: 0;
+    padding-left: 1.25rem;
+  }
+  .sign-in-page p,
+  .sign-in-page li {
+    overflow-wrap: anywhere;
+  }
   .sign-in-page .form-input {
     width: 100%;
   }

@@ -24,6 +24,7 @@ en:
     footer:
       text: Made with ❤️ by Aleksandr Kunin
       support: Support
+      ai_connector: AI connector
       privacy: Privacy
       terms: Terms
     accessibility:

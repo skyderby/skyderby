@@ -15,7 +15,7 @@ Doorkeeper.configure do
   use_refresh_token
 
   default_scopes :read
-  optional_scopes :write
+  optional_scopes :write, :mcp
 
   enforce_configured_scopes
 
@@ -23,7 +23,7 @@ Doorkeeper.configure do
 
   grant_flows %w[authorization_code]
 
-  force_ssl_in_redirect_uri { |uri| !Rails.env.development? && uri.host != 'localhost' }
+  force_ssl_in_redirect_uri { |uri| !Rails.env.development? && %w[localhost 127.0.0.1 [::1]].exclude?(uri.host) }
 
   allow_blank_redirect_uri false
 
@@ -44,3 +44,11 @@ Doorkeeper::OAuth::AuthorizationCodeRequest.prepend(
     end
   end
 )
+
+Rails.application.config.to_prepare do
+  [Doorkeeper::AuthorizationsController, Doorkeeper::AuthorizedApplicationsController].each do |controller|
+    controller.include Internationalization
+    controller.helper ApplicationHelper, AuthorizationsHelper
+    controller.layout 'sessions'
+  end
+end

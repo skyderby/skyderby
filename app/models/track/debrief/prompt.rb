@@ -37,6 +37,15 @@ class Track::Debrief::Prompt
     MESSAGE
   end
 
+  def agent_summary
+    snapshot.slice('discipline', 'pilot', 'jump', 'standings', 'thresholds', 'pilot_jumps')
+  end
+
+  def reading_guide
+    [KINDS.fetch(kind), SCORING, parts_text, (MOVING_AIR if window_part),
+     WORDS.sub('PART_NAMES', part_names)].compact.join("\n")
+  end
+
   private
 
   def discipline = debrief.discipline
@@ -87,10 +96,6 @@ class Track::Debrief::Prompt
   def replay_phases = [(WINDOW_REPLAY if window_part), (FLARE_REPLAY if flare?)].compact
 
   def charts = (window_part ? WINDOW_CHARTS : []) + (flare? ? FLARE_CHARTS : [])
-
-  def agent_summary
-    snapshot.slice('discipline', 'pilot', 'jump', 'standings', 'thresholds', 'pilot_jumps')
-  end
 
   attr_reader :debrief
 

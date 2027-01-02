@@ -1,0 +1,21 @@
+it:
+  ai_connector:
+    authorization:
+      title: "Collega a Skyderby"
+      prompt_html: "<strong>%{client}</strong> chiede l’accesso al tuo account Skyderby"
+      signed_in_as: "Hai effettuato l’accesso come %{name}."
+      able_to: "Potrà:"
+      scopes:
+        mcp: "vedere il tuo profilo, le tue tracce (anche private), i totali del logbook e le classifiche online"
+        read: "leggere i tuoi dati Skyderby"
+        write: "caricare e modificare le tue tracce e altri dati"
+      read_only: "Non potrà modificare o eliminare nulla."
+      destination: "Dopo il consenso passerai a %{host}. Continua solo se hai avviato tu il collegamento."
+      allow: "Consenti"
+      deny: "Annulla"
+      failed: "Collegamento non riuscito"
+    connected_apps:
+      title: "App collegate"
+      empty: "Nessuna app collegata."
+      since: "Collegata il %{date}"
+      disconnect: "Scollega"
