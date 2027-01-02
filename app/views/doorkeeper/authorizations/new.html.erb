@@ -1,0 +1,36 @@
+<% content_for :title, t('ai_connector.authorization.title') %>
+
+<div class="content-block">
+  <h2><%= t('ai_connector.authorization.title') %></h2>
+
+  <p><%= t('ai_connector.authorization.prompt_html', client: @pre_auth.client.name) %></p>
+
+  <div>
+    <%= t('ai_connector.authorization.able_to') %>
+    <ul>
+      <% @pre_auth.scopes.each do |scope| %>
+        <li><%= t(scope, scope: 'ai_connector.authorization.scopes') %></li>
+      <% end %>
+    </ul>
+  </div>
+
+  <% unless @pre_auth.scopes.exists?('write') %>
+    <p><%= t('ai_connector.authorization.read_only') %></p>
+  <% end %>
+
+  <div class="notice notice--md">
+    <%= t('ai_connector.authorization.destination', host: authorization_destination(@pre_auth.redirect_uri)) %>
+  </div>
+
+  <%= form_tag oauth_authorization_path, class: 'sd-form', data: { turbo: false } do %>
+    <%= render 'doorkeeper/authorizations/fields', pre_auth: @pre_auth %>
+    <%= submit_tag t('ai_connector.authorization.allow'), class: 'button button--primary', name: nil %>
+  <% end %>
+
+  <%= form_tag oauth_authorization_path, method: :delete, class: 'sd-form', data: { turbo: false } do %>
+    <%= render 'doorkeeper/authorizations/fields', pre_auth: @pre_auth %>
+    <%= submit_tag t('ai_connector.authorization.deny'), class: 'button', name: nil %>
+  <% end %>
+
+  <p class="form-hint"><%= t('ai_connector.authorization.signed_in_as', name: @pre_auth.resource_owner.email) %></p>
+</div>

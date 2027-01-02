@@ -1,0 +1,8 @@
+<% content_for :title, t('ai_connector.authorization.failed') %>
+
+<div class="content-block">
+  <h2><%= t('ai_connector.authorization.failed') %></h2>
+  <div class="notice notice--error notice--md">
+    <%= (local_assigns[:error_response] || @pre_auth.error_response).body[:error_description] %>
+  </div>
+</div>

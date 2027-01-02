@@ -1,0 +1,46 @@
+<% provide :title, 'Connect Skyderby to Claude or ChatGPT' %>
+
+<article class="text-page">
+  <h1>Connect Skyderby to Claude or ChatGPT</h1>
+
+  <p>Ask your AI assistant about your jumps. It reads your tracks and the online rankings straight from Skyderby, and works within your own Claude or ChatGPT plan. The connector is free.</p>
+
+  <h2>Connector address</h2>
+  <p><code><%= mcp_url %></code></p>
+
+  <h2>Claude</h2>
+  <ol>
+    <li>In Claude (web or desktop app) open <strong>Settings → Connectors</strong> and choose to add a custom connector.</li>
+    <li>Enter the name Skyderby and the address above, then press <strong>Add</strong>.</li>
+    <li>Press <strong>Connect</strong>, sign in to Skyderby and allow access.</li>
+  </ol>
+  <p>It works on all plans; the free plan allows one custom connector. Once added, it is available in the mobile app too.</p>
+
+  <h2>ChatGPT</h2>
+  <ol>
+    <li>In a browser open <a href="https://chatgpt.com/plugins">chatgpt.com/plugins</a>, press <strong>+</strong> and choose <strong>Add custom MCP server</strong>.</li>
+    <li>Enter the name Skyderby, the address above and OAuth sign-in, then create the plugin.</li>
+    <li>Sign in to Skyderby and allow access. In a new chat type <strong>@</strong> and pick Skyderby.</li>
+  </ol>
+  <p>OpenAI lists custom servers for Business, Enterprise and Edu plans. If your plan doesn’t show this option, use Claude.</p>
+
+  <h2>What to ask</h2>
+  <ul>
+    <li>Compare my last two jumps from the same exit: where did I lose distance?</li>
+    <li>What should I work on to get into the top 10 of this ranking?</li>
+    <li>How has my glide changed since last season?</li>
+    <li>Show how my speed changed in the last 10 seconds before the flare.</li>
+  </ul>
+
+  <h2>What the assistant can see</h2>
+  <ul>
+    <li>Your profile, your tracks including private ones, and your logbook totals.</li>
+    <li>What other pilots have made public: tracks and online rankings.</li>
+    <li>It can only read. It can’t change or delete anything.</li>
+    <li>What you ask about is sent to the company behind your assistant and handled under its terms.</li>
+  </ul>
+  <p>An assistant can be wrong. Don’t base decisions about altitudes, terrain or safety on its answers.</p>
+
+  <h2>Disconnect</h2>
+  <p>Remove the connector in Claude or ChatGPT, or revoke its access here: <%= link_to 'Connected apps', oauth_authorized_applications_path %>.</p>
+</article>

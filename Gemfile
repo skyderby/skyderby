@@ -62,6 +62,7 @@ end
 gem 'amplitude-api'
 
 gem 'anthropic'
+gem 'mcp'
 gem 'redcarpet'
 
 # Internalization

@@ -1,0 +1,46 @@
+<% provide :title, 'Conecta Skyderby con Claude o ChatGPT' %>
+
+<article class="text-page">
+  <h1>Conecta Skyderby con Claude o ChatGPT</h1>
+
+  <p>Pregunta a tu asistente de IA sobre tus saltos. Lee tus tracks y las clasificaciones online directamente de Skyderby y funciona con tu propio plan de Claude o ChatGPT. El conector es gratis.</p>
+
+  <h2>Dirección del conector</h2>
+  <p><code><%= mcp_url %></code></p>
+
+  <h2>Claude</h2>
+  <ol>
+    <li>En Claude (web o aplicación de escritorio) abre <strong>Settings → Connectors</strong> y elige añadir un conector personalizado (custom connector).</li>
+    <li>Escribe el nombre Skyderby y la dirección de arriba, y pulsa <strong>Add</strong>.</li>
+    <li>Pulsa <strong>Connect</strong>, inicia sesión en Skyderby y permite el acceso.</li>
+  </ol>
+  <p>Funciona en todos los planes; el gratuito permite un conector personalizado. Una vez añadido, también está en la aplicación móvil.</p>
+
+  <h2>ChatGPT</h2>
+  <ol>
+    <li>En un navegador abre <a href="https://chatgpt.com/plugins">chatgpt.com/plugins</a>, pulsa <strong>+</strong> y elige <strong>Add custom MCP server</strong>.</li>
+    <li>Escribe el nombre Skyderby y la dirección de arriba, elige el acceso con OAuth y crea el plugin.</li>
+    <li>Inicia sesión en Skyderby y permite el acceso. En un chat nuevo escribe <strong>@</strong> y elige Skyderby.</li>
+  </ol>
+  <p>Según OpenAI, los servidores personalizados están en los planes Business, Enterprise y Edu. Si tu plan no muestra esta opción, usa Claude.</p>
+
+  <h2>Qué preguntar</h2>
+  <ul>
+    <li>Compara mis dos últimos saltos desde la misma salida: ¿dónde perdí distancia?</li>
+    <li>¿En qué debo trabajar para entrar en el top 10 de esta clasificación?</li>
+    <li>¿Cómo ha cambiado mi planeo desde la temporada pasada?</li>
+    <li>Muestra cómo cambió mi velocidad en los últimos 10 segundos antes del flare.</li>
+  </ul>
+
+  <h2>Qué puede ver el asistente</h2>
+  <ul>
+    <li>Tu perfil, tus tracks, incluidos los privados, y los totales de tu logbook.</li>
+    <li>Lo que otros pilotos han hecho público: tracks y clasificaciones online.</li>
+    <li>Solo puede leer. No puede cambiar ni borrar nada.</li>
+    <li>Lo que preguntas se envía a la empresa de tu asistente y se trata según sus condiciones.</li>
+  </ul>
+  <p>Un asistente puede equivocarse. No tomes decisiones sobre alturas, terreno o seguridad basándote en sus respuestas.</p>
+
+  <h2>Desconectar</h2>
+  <p>Elimina el conector en Claude o ChatGPT, o revoca su acceso aquí: <%= link_to 'Aplicaciones conectadas', oauth_authorized_applications_path %>.</p>
+</article>

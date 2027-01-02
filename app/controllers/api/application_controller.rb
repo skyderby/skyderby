@@ -29,6 +29,7 @@ module Api
 
     def token_authenticated?
       return false unless doorkeeper_token&.accessible?
+      return false if doorkeeper_token.includes_scope?(:mcp)
 
       impersonation.nil? || impersonation.active?
     end

@@ -1,0 +1,46 @@
+<% provide :title, 'Skyderby mit Claude oder ChatGPT verbinden' %>
+
+<article class="text-page">
+  <h1>Skyderby mit Claude oder ChatGPT verbinden</h1>
+
+  <p>Frag deinen KI-Assistenten nach deinen Sprüngen. Er liest deine Tracks und die Online-Ranglisten direkt aus Skyderby und läuft über dein eigenes Claude- oder ChatGPT-Abo. Der Konnektor ist kostenlos.</p>
+
+  <h2>Adresse des Konnektors</h2>
+  <p><code><%= mcp_url %></code></p>
+
+  <h2>Claude</h2>
+  <ol>
+    <li>Öffne in Claude (Web oder Desktop-App) <strong>Settings → Connectors</strong> und füge einen eigenen Konnektor (custom connector) hinzu.</li>
+    <li>Gib den Namen Skyderby und die Adresse oben ein und klicke auf <strong>Add</strong>.</li>
+    <li>Klicke auf <strong>Connect</strong>, melde dich bei Skyderby an und erlaube den Zugriff.</li>
+  </ol>
+  <p>Das geht in allen Tarifen; im kostenlosen ist ein eigener Konnektor möglich. Danach ist er auch in der mobilen App verfügbar.</p>
+
+  <h2>ChatGPT</h2>
+  <ol>
+    <li>Öffne im Browser <a href="https://chatgpt.com/plugins">chatgpt.com/plugins</a>, klicke auf <strong>+</strong> und wähle <strong>Add custom MCP server</strong>.</li>
+    <li>Gib den Namen Skyderby und die Adresse oben ein, wähle die Anmeldung über OAuth und erstelle das Plugin.</li>
+    <li>Melde dich bei Skyderby an und erlaube den Zugriff. Tippe in einem neuen Chat <strong>@</strong> und wähle Skyderby.</li>
+  </ol>
+  <p>Laut OpenAI gibt es eigene Server in den Tarifen Business, Enterprise und Edu. Fehlt die Option in deinem Tarif, nutze Claude.</p>
+
+  <h2>Was du fragen kannst</h2>
+  <ul>
+    <li>Vergleiche meine letzten zwei Sprünge vom selben Exit: Wo habe ich Distanz verloren?</li>
+    <li>Woran sollte ich arbeiten, um in die Top 10 dieser Rangliste zu kommen?</li>
+    <li>Wie hat sich mein Gleitverhältnis seit der letzten Saison verändert?</li>
+    <li>Zeig, wie sich meine Geschwindigkeit in den letzten 10 Sekunden vor dem Flare verändert hat.</li>
+  </ul>
+
+  <h2>Was der Assistent sieht</h2>
+  <ul>
+    <li>Dein Profil, deine Tracks, auch private, und deine Logbuch-Summen.</li>
+    <li>Was andere Piloten veröffentlicht haben: Tracks und Online-Ranglisten.</li>
+    <li>Er kann nur lesen. Ändern oder löschen kann er nichts.</li>
+    <li>Wonach du fragst, geht an den Anbieter deines Assistenten und wird nach dessen Bedingungen verarbeitet.</li>
+  </ul>
+  <p>Ein Assistent kann sich irren. Triff keine Entscheidungen über Höhen, Gelände oder Sicherheit aufgrund seiner Antworten.</p>
+
+  <h2>Trennen</h2>
+  <p>Entferne den Konnektor in Claude oder ChatGPT oder widerrufe den Zugriff hier: <%= link_to 'Verbundene Apps', oauth_authorized_applications_path %>.</p>
+</article>

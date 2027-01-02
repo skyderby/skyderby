@@ -1,0 +1,46 @@
+<% provide :title, 'Connecter Skyderby à Claude ou ChatGPT' %>
+
+<article class="text-page">
+  <h1>Connecter Skyderby à Claude ou ChatGPT</h1>
+
+  <p>Interrogez votre assistant IA sur vos sauts. Il lit vos tracks et les classements en ligne directement dans Skyderby et fonctionne avec votre propre abonnement Claude ou ChatGPT. Le connecteur est gratuit.</p>
+
+  <h2>Adresse du connecteur</h2>
+  <p><code><%= mcp_url %></code></p>
+
+  <h2>Claude</h2>
+  <ol>
+    <li>Dans Claude (web ou application de bureau), ouvrez <strong>Settings → Connectors</strong> et choisissez d’ajouter un connecteur personnalisé (custom connector).</li>
+    <li>Saisissez le nom Skyderby et l’adresse ci-dessus, puis cliquez sur <strong>Add</strong>.</li>
+    <li>Cliquez sur <strong>Connect</strong>, connectez-vous à Skyderby et autorisez l’accès.</li>
+  </ol>
+  <p>Cela fonctionne avec tous les forfaits ; le forfait gratuit permet un connecteur personnalisé. Une fois ajouté, il est aussi disponible dans l’application mobile.</p>
+
+  <h2>ChatGPT</h2>
+  <ol>
+    <li>Dans un navigateur, ouvrez <a href="https://chatgpt.com/plugins">chatgpt.com/plugins</a>, cliquez sur <strong>+</strong> et choisissez <strong>Add custom MCP server</strong>.</li>
+    <li>Saisissez le nom Skyderby et l’adresse ci-dessus, choisissez la connexion OAuth et créez le plugin.</li>
+    <li>Connectez-vous à Skyderby et autorisez l’accès. Dans une nouvelle conversation, tapez <strong>@</strong> et choisissez Skyderby.</li>
+  </ol>
+  <p>Selon OpenAI, les serveurs personnalisés sont proposés avec les forfaits Business, Enterprise et Edu. Si votre forfait n’affiche pas cette option, utilisez Claude.</p>
+
+  <h2>Que demander</h2>
+  <ul>
+    <li>Compare mes deux derniers sauts depuis le même exit : où ai-je perdu de la distance ?</li>
+    <li>Que dois-je travailler pour entrer dans le top 10 de ce classement ?</li>
+    <li>Comment ma finesse a-t-elle évolué depuis la saison dernière ?</li>
+    <li>Montre l’évolution de ma vitesse pendant les 10 dernières secondes avant le flare.</li>
+  </ul>
+
+  <h2>Ce que voit l’assistant</h2>
+  <ul>
+    <li>Votre profil, vos tracks, y compris privés, et les totaux de votre carnet de sauts.</li>
+    <li>Ce que d’autres pilotes ont rendu public : tracks et classements en ligne.</li>
+    <li>Il peut seulement lire. Il ne peut rien modifier ni supprimer.</li>
+    <li>Ce que vous demandez est envoyé à l’entreprise de votre assistant et traité selon ses conditions.</li>
+  </ul>
+  <p>Un assistant peut se tromper. Ne prenez pas de décisions sur les hauteurs, le relief ou la sécurité d’après ses réponses.</p>
+
+  <h2>Déconnecter</h2>
+  <p>Supprimez le connecteur dans Claude ou ChatGPT, ou révoquez son accès ici : <%= link_to 'Applications connectées', oauth_authorized_applications_path %>.</p>
+</article>

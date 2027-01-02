@@ -1,0 +1,4 @@
+<%= hidden_field_tag :client_id, pre_auth.client.uid, id: nil %>
+<% %i[redirect_uri state response_type response_mode scope code_challenge code_challenge_method].each do |field| %>
+  <%= hidden_field_tag field, pre_auth.public_send(field), id: nil %>
+<% end %>
