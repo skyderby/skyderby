@@ -1,5 +1,5 @@
 class Place < ApplicationRecord
-  include Permissions, Photos, Stats, WeatherData, Syncable
+  include Permissions, Photos, Stats, WeatherData, TimeZone, Syncable
 
   enum :kind, { skydive: 0, base: 1 }
 

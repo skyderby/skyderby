@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_03_120000) do
+ActiveRecord::Schema[8.1].define(version: 2027_01_02_060001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "unaccent"
@@ -570,6 +570,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_120000) do
     t.decimal "longitude", precision: 15, scale: 10
     t.decimal "msl", precision: 5, scale: 1
     t.string "name", limit: 510
+    t.string "time_zone"
     t.datetime "updated_at", default: -> { "CURRENT_TIMESTAMP" }, null: false
     t.index ["updated_at", "id"], name: "index_places_on_updated_at_and_id"
   end
@@ -1033,6 +1034,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_120000) do
     t.text "private_note"
     t.integer "profile_id"
     t.timestamptz "recorded_at"
+    t.date "recorded_on"
     t.boolean "require_range_review", default: false, null: false
     t.integer "suit_id"
     t.integer "track_file_id"

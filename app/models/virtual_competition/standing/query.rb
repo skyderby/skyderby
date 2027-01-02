@@ -162,11 +162,15 @@ class VirtualCompetition::Standing
     def period_conditions
       return [] unless period
 
+      recorded = period_in_dates? ? Track::RECORDED_ON_SQL : 'tracks.recorded_at'
+
       [
-        ('tracks.recorded_at >= :period_from' if period.begin),
-        ("tracks.recorded_at #{period.exclude_end? ? '<' : '<='} :period_to" if period.end)
+        ("#{recorded} >= :period_from" if period.begin),
+        ("#{recorded} #{period.exclude_end? ? '<' : '<='} :period_to" if period.end)
       ].compact
     end
+
+    def period_in_dates? = (period.begin || period.end).is_a?(Date)
 
     def binds
       filters.merge(

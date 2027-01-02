@@ -35,7 +35,7 @@ class VirtualCompetition < ApplicationRecord
                           .by_activity(track.kind)
                           .by_suit_type(track.suit_kind)
                           .for_place(track.place)
-                          .for_date(track.recorded_at)
+                          .for_date(track.recorded_on)
                           .open_to_profile(track.profile_id)
       end
 

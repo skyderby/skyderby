@@ -24,6 +24,28 @@ class PlaceTest < ActiveSupport::TestCase
     assert_nil personal.reload.place_id
   end
 
+  test 'detects the time zone from coordinates' do
+    place = Place.create!(@valid_attributes.merge(latitude: -28.59521, longitude: 153.547526))
+    assert_equal 'Australia/Sydney', place.time_zone
+
+    place.update!(latitude: -23.28, longitude: -47.67)
+    assert_equal 'America/Sao_Paulo', place.time_zone
+  end
+
+  test 'keeps a time zone chosen by hand until coordinates change or it is cleared' do
+    place = Place.create!(@valid_attributes.merge(latitude: -28.59521, longitude: 153.547526,
+                                                  time_zone: 'Australia/Brisbane'))
+    place.update!(name: 'Tweed')
+    assert_equal 'Australia/Brisbane', place.time_zone
+
+    place.update!(time_zone: '')
+    assert_equal 'Australia/Sydney', place.time_zone
+  end
+
+  test 'rejects an unknown time zone' do
+    assert_not Place.new(@valid_attributes.merge(time_zone: 'Mars/Olympus')).valid?
+  end
+
   test 'validations' do
     assert_not Place.new(@valid_attributes.merge(country: nil)).valid?
     assert_not Place.new(@valid_attributes.merge(name: nil)).valid?

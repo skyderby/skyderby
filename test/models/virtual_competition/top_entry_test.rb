@@ -27,6 +27,16 @@ class VirtualCompetition::TopEntryTest < ActiveSupport::TestCase
     end
   end
 
+  test 'records an entry for a season that has already started at the jump location' do
+    travel_to Time.utc(2026, 12, 31, 22, 55) do
+      @track.update_columns(recorded_at: Time.utc(2026, 12, 31, 22, 38), recorded_on: '2027-01-01')
+      VirtualCompetition::TopEntry.record(@track)
+    end
+
+    entry = VirtualCompetition::TopEntry.last
+    assert_equal [@competition, 2027], [entry.virtual_competition, entry.year]
+  end
+
   test 'ignores jumps of past seasons' do
     @track.update!(recorded_at: 1.year.ago)
 

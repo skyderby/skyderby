@@ -98,6 +98,7 @@ class CreateTrackService
     place = find_place place_anchor_point, search_radius
     track.place = place
     track.ground_level = place.msl if place
+    track.assign_recorded_on(place_anchor_point)
   end
 
   def place_anchor_point

@@ -72,7 +72,7 @@ class Track::Debrief::Field
       .joins(:track)
       .where(virtual_competition_id: discipline.competitions.map(&:id), wind_cancelled: false)
       .where.not(tracks: { profile_id: nil })
-      .where(tracks: { recorded_at: Date.new(year).all_year })
+      .merge(Track.by_year(year))
   end
 
   def jumps

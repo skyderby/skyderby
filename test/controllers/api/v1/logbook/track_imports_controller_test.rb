@@ -6,8 +6,9 @@ class Api::V1::Logbook::TrackImportsControllerTest < ActionDispatch::Integration
   setup do
     @profile = profiles(:regular_user)
     @track = tracks(:hellesylt)
-    @track.update!(recorded_at: Time.zone.local(2026, 5, 1, 10), exited_at: Time.zone.local(2026, 5, 1, 10),
-                   deployed_at: Time.zone.local(2026, 5, 1, 10, 1))
+    @year = Time.zone.today.year
+    @track.update!(recorded_at: Time.zone.local(@year, 5, 1, 10), exited_at: Time.zone.local(@year, 5, 1, 10),
+                   deployed_at: Time.zone.local(@year, 5, 1, 10, 1))
   end
 
   test '#show lists tracks not yet in the logbook by year' do
@@ -16,8 +17,8 @@ class Api::V1::Logbook::TrackImportsControllerTest < ActionDispatch::Integration
     assert_response :success
     body = response.parsed_body
     assert_equal 'base', body['kind']
-    assert_includes body['years'], 2026
-    assert_equal 2026, body['year']
+    assert_includes body['years'], @year
+    assert_equal @year, body['year']
     assert_includes body['tracks'].pluck('id'), @track.id
   end
 

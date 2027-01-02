@@ -18,10 +18,10 @@ namespace :online_rankings do
     tracks = tracks.where(place_id: competition.place_id) if competition.place_id
 
     if year
-      tracks = tracks.where(recorded_at: Date.new(year)..Date.new(year, 12, 31))
+      tracks = tracks.by_year(year)
       puts "Filtering tracks from year: #{year}"
     elsif competition.period_from && competition.period_to
-      tracks = tracks.where(recorded_at: competition.period_from..competition.period_to)
+      tracks = tracks.recorded_on_between(competition.period_from, competition.period_to)
     end
 
     if competition.suits_kind

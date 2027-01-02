@@ -48,9 +48,6 @@ class VirtualCompetition::Participant < ApplicationRecord
   def delete_results = virtual_competition.results.where(track_id: profile.tracks.select(:id)).delete_all
 
   def tracks_in_period
-    from = virtual_competition.period_from&.beginning_of_day
-    to = virtual_competition.period_to&.end_of_day
-
-    profile.tracks.where(recorded_at: from..to)
+    profile.tracks.recorded_on_between(virtual_competition.period_from, virtual_competition.period_to)
   end
 end

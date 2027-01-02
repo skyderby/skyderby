@@ -23,7 +23,7 @@
     <div class="trr-cards">
       <% @results.online_results.each do |result| %>
         <% competition = result.competition %>
-        <% highlight_year = @results.recorded_at&.year if competition.annual? %>
+        <% highlight_year = @results.recorded_on&.year if competition.annual? %>
         <%= link_to virtual_competition_path(competition, highlight: @results.profile_id, year: highlight_year),
                     class: class_names('trr-card', "trr-card--#{competition.discipline.dasherize}", 'trr-card--out' => !result.valid?),
                     data: { turbo_frame: '_top' } do %>

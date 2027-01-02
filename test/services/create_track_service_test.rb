@@ -6,6 +6,13 @@ class CreateTrackServiceTest < ActiveSupport::TestCase
     assert_predicate track, :persisted?
   end
 
+  test '#call - stores the local date of the jump' do
+    track = CreateTrackService.call(valid_params)
+
+    zone = track.place&.time_zone || Place.time_zone_at(track.place_anchor_point)
+    assert_equal track.recorded_at.in_time_zone(zone).to_date, track.read_attribute(:recorded_on)
+  end
+
   test '#call - records exit and deploy timestamps' do
     track = CreateTrackService.call(valid_params)
 

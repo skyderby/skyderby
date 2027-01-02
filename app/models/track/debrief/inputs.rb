@@ -12,7 +12,7 @@ class Track::Debrief::Inputs
   def initialize(track, discipline)
     @track = track
     @discipline = discipline
-    @field = Track::Debrief::Field.new(discipline, year: track.recorded_at.year)
+    @field = Track::Debrief::Field.new(discipline, year: track.recorded_on.year)
   end
 
   def fingerprint = [Track::Debrief::Prompt::VERSION, field.fingerprint].join(':')
